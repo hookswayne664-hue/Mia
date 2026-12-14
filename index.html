@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff6a3d">
+<title>Mia — англи хэлний багш</title>
+<meta name="description" content="Mia бол дуу хоолойгоор ярилцдаг англи хэлний хувийн багш.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff6a3d'/%3E%3Ccircle cx='23' cy='28' r='4' fill='%23fff'/%3E%3Ccircle cx='41' cy='28' r='4' fill='%23fff'/%3E%3Cpath d='M20 40q12 10 24 0' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f1,#1b1420);--card:light-dark(#ffffff,#271d2e);--ink:light-dark(#2b1834,#f6ecf8);--soft:light-dark(#7a6782,#b9a8c0);
+--line:light-dark(#f0e2d6,#3a2c42);--or:#ff6a3d;--or2:light-dark(#ffe3d6,#4a2a22);--plum:light-dark(#3b1f4a,#e9d7f2);--sky:#1fb2e6;--sky2:light-dark(#dff4fc,#16323d);--ok:#1f9d63;--bad:#d64045}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.1}
+[hidden]{display:none!important}
+.app{max-width:640px;margin:0 auto;min-height:100%;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header.top{background:var(--or);color:#fff;margin:0 -16px;padding:calc(14px + env(safe-area-inset-top)) 20px 64px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+header.top .row{display:flex;align-items:center;gap:14px}
+header.top h1{font-size:34px;font-weight:900}
+header.top p{margin:4px 0 0;font-weight:700;opacity:.95}
+header.top .sun{position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:#ff8a5c}
+.face{width:72px;height:72px;flex:none;position:relative;z-index:1}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 4px 18px rgba(80,30,40,.08);border:1px solid var(--line)}
+.pull{margin-top:-44px;position:relative}
+.lbl{font-size:14px;font-weight:800;color:var(--soft);margin:0 0 8px}
+.levels{display:grid;gap:10px}
+.lv{display:flex;gap:12px;align-items:center;text-align:start;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);min-height:64px}
+.lv b{display:block;font-size:17px}.lv small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.lv .n{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--or2);color:var(--or)}
+.lv[aria-pressed=true]{border-color:var(--or);background:var(--or2)}
+.lv[aria-pressed=true] .n{background:var(--or);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--bg)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:20px;background:var(--or);color:#fff;font-weight:900;font-size:20px;box-shadow:0 6px 0 #d84e24}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #d84e24}
+.btn{min-height:44px;padding:10px 16px;border-radius:14px;font-weight:800;background:var(--or2);color:var(--ink)}
+.btn.pri{background:var(--or);color:#fff}
+.btn.ghost{background:transparent;border:2px solid var(--line)}
+.stack{display:grid;gap:16px;margin-top:16px}
+.review{display:flex;flex-wrap:wrap;gap:6px}
+.pill{padding:6px 12px;border-radius:999px;background:var(--sky2);font-weight:700;font-size:15px}
+.pill i{font-style:normal;color:var(--soft);font-weight:600}
+.note{font-size:14px;color:var(--soft)}
+.warn{background:var(--or2);border-radius:16px;padding:14px;font-weight:700}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{flex:1;max-width:213px;padding:10px 4px;min-height:60px;font-weight:800;font-size:14px;color:var(--soft);display:grid;justify-items:center;gap:2px}
+nav.tabs button[aria-current=page]{color:var(--or)}
+nav.tabs svg{width:24px;height:24px}
+.ptitle{font-size:30px;font-weight:900;margin:calc(20px + env(safe-area-inset-top)) 0 4px}
+label.f{display:grid;gap:6px;font-weight:800}
+input[type=text],input[type=password],select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+.keyrow{display:flex;gap:8px}.keyrow input{flex:1}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.sw input{width:26px;height:26px;accent-color:var(--or);flex:none}
+ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:4px 0}
+a{color:var(--sky)}
+.wl{display:grid;gap:8px}
+.wi{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.wi .t{flex:1}.wi b{font-size:18px}.wi span{display:block;color:var(--soft);font-size:15px}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--soft)}
+.ib:hover{background:var(--or2)}.ib svg{width:22px;height:22px}
+.wi.known b{color:var(--ok)}
+.stat{display:flex;gap:10px}.stat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat b{font-size:28px;font-weight:900;display:block;line-height:1}.stat span{font-size:14px;color:var(--soft)}
+/* session */
+#ses{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
+.shead{background:var(--or);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px;border-radius:0 0 26px 26px}
+.shead .face{width:64px;height:64px}
+.shead .who{flex:1}.shead b{font-size:22px;font-weight:900;display:block;line-height:1.1}
+#status{font-weight:700;font-size:15px;opacity:.95}
+.shead .x{color:#fff;background:rgba(255,255,255,.2);border-radius:14px;padding:8px 14px;font-weight:800;min-height:44px}
+#subs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:680px;width:100%;margin:0 auto;scroll-behavior:smooth}
+.msg{max-width:88%;padding:10px 14px;border-radius:20px;font-size:20px;line-height:1.45}
+.msg.mia{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px;font-weight:700}
+.msg.me{background:var(--sky2);align-self:flex-end;border-bottom-right-radius:6px;font-size:17px}
+.msg.sys{align-self:center;font-size:14px;color:var(--soft);background:none;text-align:center}
+.w{border-radius:6px;padding:0 1px;cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--or) 60%,transparent);text-underline-offset:4px}
+.w:hover,.w.on{background:var(--or2)}
+.tip{font-size:13px;color:var(--soft);text-align:center;margin:0}
+.sfoot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);display:grid;gap:10px;max-width:680px;width:100%;margin:0 auto}
+.ctl{display:flex;align-items:center;justify-content:center;gap:16px}
+#mic{width:84px;height:84px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 calc(var(--lvl,0)*22px) color-mix(in srgb,var(--or) 25%,transparent);transition:box-shadow .08s}
+#mic svg{width:38px;height:38px}
+#mic.off{background:var(--soft)}
+.side{width:56px;height:56px;border-radius:50%;background:var(--or2);display:grid;place-items:center;color:var(--ink)}
+.side svg{width:26px;height:26px}
+.side span{font-size:11px;font-weight:800}
+form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
+/* popup */
+#pop{position:fixed;inset:0;z-index:20;background:rgba(30,10,30,.35);display:flex;align-items:flex-end;justify-content:center}
+#pop .sheet{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+#pw{font-size:32px;font-weight:900;color:var(--or)}#pm{font-size:24px;font-weight:800}#pn{color:var(--soft);font-size:15px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}.row2 .btn{flex:1;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--plum);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;z-index:30;max-width:90vw;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- HOME -->
+  <section id="v-home">
+    <header class="top">
+      <div class="sun"></div>
+      <div class="row">
+        <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#miaface"/></svg>
+        <div><h1>Mia</h1><p>Таны англи хэлний найз багш</p></div>
+      </div>
+    </header>
+    <div class="stack">
+      <div class="card pull" id="nokey" hidden>
+        <p style="margin:0 0 10px;font-weight:800">Эхлэхийн өмнө Google AI Studio-ийн үнэгүй API түлхүүрээ оруулна уу.</p>
+        <button class="btn pri" data-go="set">Тохиргоо руу очих</button>
+      </div>
+      <div class="card pull" id="reviewCard">
+        <p class="lbl">Өмнөх хичээлийн үгс — Mia эхлээд эдгээрийг давтана</p>
+        <div class="review" id="reviewList"></div>
+      </div>
+      <div>
+        <p class="lbl">Түвшин сонгох</p>
+        <div class="levels" id="levels"></div>
+      </div>
+      <div>
+        <p class="lbl">Сэдэв</p>
+        <div class="chips" id="topics"></div>
+      </div>
+      <button class="big" id="start"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>Хичээл эхлэх</button>
+      <p class="note" style="margin:0;text-align:center">Чихэвч зүүвэл хамгийн сайн сонсогдоно. Микрофон ашиглахыг зөвшөөрнө үү.</p>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section id="v-words" hidden>
+    <h2 class="ptitle">Үгийн сан</h2>
+    <p class="note" style="margin:0 0 14px">Хичээл дээр сурсан үгс энд хадгалагдана. Дараагийн хичээлийн эхэнд Mia давтана.</p>
+    <div class="stat" id="wstat"></div>
+    <div class="stack">
+      <form class="txt" id="addw"><input type="text" id="addEn" placeholder="Англи үг" aria-label="Англи үг" autocomplete="off"><input type="text" id="addMn" placeholder="Монгол утга" aria-label="Монгол утга" autocomplete="off"><button class="btn pri" aria-label="Нэмэх">+</button></form>
+      <div class="wl" id="wlist"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="v-set" hidden>
+    <h2 class="ptitle">Тохиргоо</h2>
+    <div class="stack">
+      <div class="card stack" style="margin-top:0">
+        <label class="f" for="key">Google AI Studio API түлхүүр</label>
+        <div class="keyrow"><input type="password" id="key" placeholder="AIza…" autocomplete="off" spellcheck="false"><button class="btn ghost" id="showKey" type="button">Харах</button></div>
+        <div class="row2"><button class="btn pri" id="saveKey">Хадгалах</button><button class="btn" id="testKey">Шалгах</button></div>
+        <p class="note" id="keyMsg" style="margin:0">Түлхүүр зөвхөн энэ утасны хөтөч дотор (localStorage) хадгалагдана. Өөр хаашаа ч илгээгдэхгүй, зөвхөн Google руу шууд холбогдоно.</p>
+        <details><summary style="font-weight:800;cursor:pointer">Үнэгүй түлхүүр хэрхэн авах вэ?</summary>
+          <ol class="steps">
+            <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> хаягийг нээнэ.</li>
+            <li>Google хаягаараа нэвтэрнэ.</li>
+            <li>“Create API key” товчийг дарна.</li>
+            <li>Гарч ирсэн түлхүүрийг хуулж, дээрх талбарт буулгаад “Хадгалах” дарна.</li>
+          </ol></details>
+      </div>
+      <div class="card stack" style="margin-top:0">
+        <label class="f" for="voice">Mia-ийн хоолой
+          <select id="voice"><option value="Kore">Kore — тайван, дулаан</option><option value="Aoede">Aoede — хөнгөн, эелдэг</option><option value="Leda">Leda — залуу, хөгжилтэй</option><option value="Zephyr">Zephyr — гэгээлэг</option><option value="Puck">Puck — эр хоолой</option></select></label>
+        <label class="f" for="model">Загвар (model)
+          <select id="model"><option value="">Автоматаар сонгох</option></select></label>
+        <label class="sw"><span>Чихэвчгүй горим<br><small class="note">Mia ярьж байхад микрофон түр хаагдана. Утасны чанга яригчаар сонсоход цуурайг арилгана.</small></span><input type="checkbox" id="half"></label>
+        <label class="sw"><span>Монгол тайлбарыг ихэсгэх<br><small class="note">Mia шинэ үг бүрийг монголоор тайлбарлана.</small></span><input type="checkbox" id="moreMn"></label>
+      </div>
+      <div class="card stack" style="margin-top:0">
+        <p style="margin:0;font-weight:800">Өгөгдөл</p>
+        <div class="row2"><button class="btn ghost" id="clrWords">Үгийн санг цэвэрлэх</button><button class="btn ghost" id="clrAll">Бүгдийг устгах</button></div>
+      </div>
+      <p class="note" style="margin:0">Mia нь Gemini Live API ашиглана. Үнэгүй түлхүүрт өдрийн хязгаар байдаг.</p>
+    </div>
+  </section>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>Хичээл</button>
+  <button data-go="words"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 4v2h10V6H7Zm0 4v2h10v-2H7Zm0 4v2h6v-2H7Z"/></svg>Үгийн сан</button>
+  <button data-go="set"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.6a7 7 0 0 0 1.7-1l2.5 1 2-3.4-2.2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>Тохиргоо</button>
+</nav>
+
+<!-- SESSION -->
+<div id="ses" hidden>
+  <div class="shead">
+    <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#miaface"/></svg>
+    <div class="who"><b>Mia</b><span id="status">Холбогдож байна…</span></div>
+    <button class="x" id="end">Дуусгах</button>
+  </div>
+  <div id="subs" aria-live="polite"></div>
+  <div class="sfoot">
+    <p class="tip">Англи үг дээр дарвал монгол утгыг харуулна</p>
+    <div class="ctl">
+      <button class="side" id="replay" title="Mia-г зогсоож, би ярья" aria-label="Mia-г зогсоох"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 6h4v12H7zM13 6h4v12h-4z"/></svg></button>
+      <button id="mic" aria-label="Микрофон асаах/унтраах"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg></button>
+      <button class="side" id="kbd" aria-label="Бичиж хариулах"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm2 3v2h2V9H5Zm4 0v2h2V9H9Zm4 0v2h2V9h-2Zm4 0v2h2V9h-2ZM7 13v2h10v-2H7Z"/></svg></button>
+    </div>
+    <form class="txt" id="txtf" hidden><input type="text" id="txt" placeholder="Энд бичнэ үү…" autocomplete="off"><button class="btn pri">Илгээх</button></form>
+  </div>
+</div>
+
+<div id="pop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pw">
+    <div id="pw"></div><div id="pm"></div><div id="pn"></div>
+    <div class="row2"><button class="btn" id="psay">Сонсох</button><button class="btn pri" id="padd">Нэмэх</button><button class="btn ghost" id="pclose">Хаах</button></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="miaface">
+      <circle cx="50" cy="50" r="48" fill="#ffd9c2"/>
+      <path d="M8 52C6 22 26 4 50 4s46 16 42 50c-6-14-14-24-22-28-10 10-34 14-50 8-6 6-10 12-12 18Z" fill="#3b1f4a"/>
+      <circle cx="80" cy="22" r="9" fill="#1fb2e6"/>
+      <ellipse cx="36" cy="52" rx="5" ry="6" fill="#3b1f4a"/><ellipse cx="64" cy="52" rx="5" ry="6" fill="#3b1f4a"/>
+      <circle cx="26" cy="64" r="6" fill="#ff9e80" opacity=".7"/><circle cx="74" cy="64" r="6" fill="#ff9e80" opacity=".7"/>
+      <ellipse class="mouth" cx="50" cy="72" rx="10" ry="4" fill="#c8323e"/>
+      <path d="M40 70q10 8 20 0" stroke="#3b1f4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+{
+/* ---------- storage ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('mia.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('mia.' + k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem('mia.' + k); } catch {} }
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = (t, ms = 2600) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, ms); };
+
+/* ---------- curriculum ---------- */
+const LEVELS = [
+  { id: 1, name: 'Анхан шат', desc: 'Мэндчилгээ, өөрийгөө танилцуулах, тоо, гэр бүл', en: 'absolute beginner (CEFR pre-A1)',
+    topics: [['greet','Мэндчилгээ','greetings: hello, good morning, how are you, goodbye'],['intro','Өөрийгөө танилцуулах','introducing yourself: name, age, where you live, your job'],['num','Тоо ба нас','numbers 1-100, age, phone numbers'],['fam','Гэр бүл','family members'],['job','Миний ажил','very simple: I work at an office, I am an officer']] },
+  { id: 2, name: 'Өдөр тутмын', desc: 'Хоол, дэлгүүр, цаг агаар, өдрийн дэглэм', en: 'elementary (A1-A2)',
+    topics: [['day','Миний өдөр','daily routine: wake up, go to work, lunch'],['food','Хоол хүнс','food and drinks, ordering in a cafe'],['shop','Дэлгүүр','shopping, prices, sizes'],['wthr','Цаг агаар','weather and seasons in Mongolia'],['free','Чөлөөт цаг','hobbies, weekend plans'],['dir','Зам асуух','asking for directions, transport'],['time','Цаг, өдөр','telling time, days of the week, months']] },
+  { id: 3, name: 'Мэргэжлийн', desc: 'Шүүхийн шийдвэр гүйцэтгэлийн англи хэл', en: 'professional English for civil enforcement of court decisions (keep the grammar simple, A2 level)',
+    topics: [['wpl','Ажлын байрандаа','introducing my agency and my role: I am an enforcement officer at the court decision enforcement agency'],['dbt','Төлбөр төлөгчтэй ярих','talking to a debtor: debt, payment, deadline, voluntary payment, notice'],['crd','Төлбөр авагчид мэдээлэх','informing a creditor about the progress of the case'],['seiz','Хөрөнгө битүүмжлэх','seizure/attachment of assets, inventory, auction, bank account freeze, salary deduction'],['ban','Хилээр гарахыг хориглох','travel ban: temporarily restricting a debtor from leaving the country'],['writ','Гүйцэтгэх хуудас','court decision, writ of execution, case file, enforcement proceedings'],['intl','Гадаад түншүүдтэй','meeting foreign colleagues, international cooperation, presenting statistics']] }
+];
+const FREE = ['any','Чөлөөт яриа','free conversation at the learner\'s level'];
+
+/* ---------- small built-in dictionary (fast tap translations) ---------- */
+const DICT = Object.fromEntries(`hello:сайн байна уу|hi:сайн уу|good:сайн, сайхан|morning:өглөө|afternoon:үдээс хойш|evening:орой|night:шөнө|bye:баяртай|goodbye:баяртай|thank:баярлах|thanks:баярлалаа|please:гуйя, өршөөгөөрэй|sorry:уучлаарай|yes:тийм|no:үгүй|ok:за, болно|okay:за, болно|name:нэр|my:миний|your:таны|i:би|you:чи, та|he:тэр (эр)|she:тэр (эм)|it:энэ, тэр (юм)|we:бид|they:тэд|am:байна (би …)|is:байна, бол|are:байна, бол|was:байсан|were:байсан|be:байх|what:юу|who:хэн|where:хаана|when:хэзээ|why:яагаад|how:яаж, ямар|which:аль|from:-аас, -ээс|live:амьдрах|work:ажил, ажиллах|job:ажил|officer:ажилтан, офицер|office:оффис, алба|court:шүүх|decision:шийдвэр|nice:сайхан|meet:уулзах|to:руу, -д|too:бас|also:бас|and:ба, бөгөөд|or:эсвэл|but:гэхдээ|the:(тодорхой гишүүн)|a:нэг (тодорхой бус гишүүн)|an:нэг (тодорхой бус гишүүн)|this:энэ|that:тэр|here:энд|there:тэнд|great:гайхалтай|very:маш|well:сайн|fine:сайн, зүгээр|happy:баяртай, аз жаргалтай|again:дахин|repeat:давтах|say:хэлэх|speak:ярих|english:англи хэл|mongolian:монгол хэл|mongolia:Монгол улс|word:үг|sentence:өгүүлбэр|question:асуулт|answer:хариулт|learn:сурах|study:суралцах|teacher:багш|student:сурагч, оюутан|today:өнөөдөр|tomorrow:маргааш|yesterday:өчигдөр|now:одоо|day:өдөр|week:долоо хоног|month:сар|year:жил|time:цаг, хугацаа|old:хөгшин; настай|age:нас|number:тоо, дугаар|one:нэг|two:хоёр|three:гурав|four:дөрөв|five:тав|six:зургаа|seven:долоо|eight:найм|nine:ес|ten:арав|family:гэр бүл|mother:ээж|father:аав|brother:ах, дүү (эрэгтэй)|sister:эгч, дүү (эмэгтэй)|son:хүү|daughter:охин|wife:эхнэр|husband:нөхөр|child:хүүхэд|children:хүүхдүүд|friend:найз|people:хүмүүс|man:эрэгтэй|woman:эмэгтэй|city:хот|home:гэр|house:байшин|eat:идэх|drink:уух|water:ус|tea:цай|coffee:кофе|food:хоол|breakfast:өглөөний цай|lunch:өдрийн хоол|dinner:оройн хоол|like:дуртай; адил|love:хайрлах, их дуртай|want:хүсэх|need:хэрэгтэй|have:байх, эзэмших|has:байна (түүнд)|do:хийх|does:хийдэг|go:явах|come:ирэх|see:харах|look:харах|listen:сонсох|read:унших|write:бичих|know:мэдэх|think:бодох|understand:ойлгох|help:туслах|try:оролдох|start:эхлэх|finish:дуусгах|wake:сэрэх|up:дээш|sleep:унтах|walk:алхах|drive:жолоодох|buy:худалдаж авах|pay:төлөх|price:үнэ|money:мөнгө|shop:дэлгүүр|store:дэлгүүр|weather:цаг агаар|cold:хүйтэн|hot:халуун|warm:дулаан|snow:цас|rain:бороо|sunny:нартай|winter:өвөл|summer:зун|spring:хавар|autumn:намар|big:том|small:жижиг|new:шинэ|easy:амархан|difficult:хэцүү|hard:хэцүү; хатуу|right:зөв; баруун|wrong:буруу|correct:зөв|left:зүүн|car:машин|bus:автобус|street:гудамж|hospital:эмнэлэг|school:сургууль|bank:банк|account:данс|debt:өр, төлбөр|debtor:төлбөр төлөгч|creditor:төлбөр авагч|enforcement:шийдвэр гүйцэтгэл|enforce:хэрэгжүүлэх, албадан гүйцэтгэх|seizure:хураан авах, битүүмжлэл|seize:битүүмжлэх, хураах|attachment:битүүмжлэл (хөрөнгийн)|asset:хөрөнгө|assets:хөрөнгө|property:эд хөрөнгө|travel:аялах, зорчих|ban:хориг|restriction:хязгаарлалт|deadline:эцсийн хугацаа|payment:төлбөр|voluntary:сайн дурын|voluntarily:сайн дураараа|notice:мэдэгдэл|writ:гүйцэтгэх хуудас|execution:гүйцэтгэл|case:хэрэг|file:хавтас, файл|judge:шүүгч|law:хууль|legal:хууль ёсны|agency:газар, агентлаг|auction:дуудлага худалдаа|salary:цалин|deduction:суутгал|freeze:царцаах, зогсоох|fine:торгууль; сайн|alimony:тэтгэлэг|claim:нэхэмжлэл|claimant:нэхэмжлэгч|defendant:хариуцагч|order:тушаал, захирамж|report:тайлан|meeting:уулзалт, хурал|colleague:хамт ажиллагч|department:хэлтэс|director:дарга, захирал|staff:ажилтнууд|country:улс|border:хил|leave:явах, орхих|cooperation:хамтын ажиллагаа|statistics:статистик|amount:хэмжээ, дүн|total:нийт|percent:хувь|document:баримт бичиг|sign:гарын үсэг зурах|signature:гарын үсэг|address:хаяг|phone:утас|email:имэйл|thing:зүйл|everything:бүх зүйл|something:ямар нэг зүйл|can:чадах, болох|could:чадах байсан, болох уу|will:-на, -нэ (ирээдүй)|would:-х байсан|should:-х ёстой|must:заавал|let's:-цгаая|very good:маш сайн|wonderful:гайхалтай|perfect:төгс|excellent:маш сайн|again:дахин`.split('|').map(p => p.split(':')));
+
+/* ---------- state ---------- */
+let settings = Object.assign({ voice: 'Kore', model: '', half: true, moreMn: false }, LS.get('settings', {}));
+let level = LS.get('level', 1), topic = LS.get('topic', 'greet');
+let words = LS.get('words', []);   // {en,mn,added,sess,known,reviews}
+let sessions = LS.get('sessions', []); // {date,level,topic,words:[en]}
+const saveWords = () => LS.set('words', words);
+const getKey = () => LS.get('key', '');
+
+/* ---------- navigation ---------- */
+function go(v) {
+  for (const s of ['home','words','set']) $('#v-' + s).hidden = s !== v;
+  for (const b of document.querySelectorAll('#tabs button')) b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  if (v === 'home') renderHome(); if (v === 'words') renderWords(); if (v === 'set') renderSet();
+  scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* ---------- home ---------- */
+function reviewWords() {
+  const last = sessions[sessions.length - 1];
+  let list = last ? words.filter(w => last.words.includes(w.en)) : [];
+  if (list.length < 3) list = list.concat(words.filter(w => !w.known && !list.includes(w)).slice(-8));
+  return list.slice(0, 8);
+}
+function renderHome() {
+  $('#nokey').hidden = !!getKey();
+  $('#reviewCard').classList.toggle('pull', !!getKey());
+  const rv = reviewWords();
+  $('#reviewCard').hidden = !rv.length && !!getKey();
+  if (!getKey()) $('#reviewCard').hidden = true;
+  $('#reviewList').innerHTML = rv.map(w => `<span class="pill">${esc(w.en)} <i>— ${esc(w.mn)}</i></span>`).join('');
+  if (!getKey()) $('#nokey').classList.add('pull');
+  $('#levels').innerHTML = LEVELS.map(l => `<button class="lv" data-lv="${l.id}" aria-pressed="${l.id === level}"><span class="n">${l.id}</span><span><b>${l.name}</b><small>${l.desc}</small></span></button>`).join('');
+  const L = LEVELS.find(l => l.id === level);
+  const tps = [...L.topics, FREE];
+  if (!tps.some(t => t[0] === topic)) topic = tps[0][0];
+  $('#topics').innerHTML = tps.map(t => `<button class="chip" data-tp="${t[0]}" aria-pressed="${t[0] === topic}">${t[1]}</button>`).join('');
+}
+$('#levels').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; level = +b.dataset.lv; topic = LEVELS[level-1].topics[0][0]; LS.set('level', level); LS.set('topic', topic); renderHome(); });
+$('#topics').addEventListener('click', e => { const b = e.target.closest('[data-tp]'); if (!b) return; topic = b.dataset.tp; LS.set('topic', topic); renderHome(); });
+
+/* ---------- words ---------- */
+function addWord(en, mn, opts = {}) {
+  en = String(en || '').trim(); mn = String(mn || '').trim();
+  if (!en) return false;
+  const ex = words.find(w => w.en.toLowerCase() === en.toLowerCase());
+  if (ex) { if (mn && !ex.mn) ex.mn = mn; if (opts.sess) ex.sess = opts.sess; saveWords(); return false; }
+  words.push({ en, mn, added: Date.now(), sess: opts.sess || null, known: false });
+  saveWords(); return true;
+}
+function renderWords() {
+  const known = words.filter(w => w.known).length;
+  $('#wstat').innerHTML = `<div><b>${words.length}</b><span>Нийт үг</span></div><div><b>${known}</b><span>Цээжилсэн</span></div><div><b>${sessions.length}</b><span>Хичээл</span></div>`;
+  $('#wlist').innerHTML = words.length ? words.slice().reverse().map(w => `<div class="wi${w.known ? ' known' : ''}" data-en="${esc(w.en)}"><button class="ib" data-act="say" aria-label="Сонсох"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button><div class="t"><b>${esc(w.en)}</b><span>${esc(w.mn || '…')}</span></div><button class="ib" data-act="known" aria-label="Цээжилсэн" title="Цээжилсэн">${w.known ? '<svg viewBox="0 0 24 24" fill="#1f9d63"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>'}</button><button class="ib" data-act="del" aria-label="Устгах"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12ZM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4Z"/></svg></button></div>`).join('') : '<p class="note">Одоогоор үг алга. Эхний хичээлээ эхлүүлээрэй!</p>';
+}
+$('#wlist').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const en = b.closest('.wi').dataset.en, w = words.find(x => x.en === en);
+  if (b.dataset.act === 'say') speak(en);
+  if (b.dataset.act === 'known') { w.known = !w.known; saveWords(); renderWords(); }
+  if (b.dataset.act === 'del') { words = words.filter(x => x !== w); saveWords(); renderWords(); }
+});
+$('#addw').addEventListener('submit', e => { e.preventDefault(); if (addWord($('#addEn').value, $('#addMn').value)) { $('#addEn').value = $('#addMn').value = ''; renderWords(); } });
+
+function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch {} }
+
+/* ---------- settings ---------- */
+const API = 'https://generativelanguage.googleapis.com/v1beta';
+function renderSet() {
+  $('#key').value = getKey();
+  $('#voice').value = settings.voice; $('#half').checked = settings.half; $('#moreMn').checked = settings.moreMn;
+  fillModels();
+}
+function fillModels() {
+  const live = LS.get('liveModels', []);
+  $('#model').innerHTML = '<option value="">Автоматаар сонгох</option>' + live.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  $('#model').value = live.includes(settings.model) ? settings.model : '';
+}
+const saveSettings = () => LS.set('settings', settings);
+$('#voice').onchange = e => { settings.voice = e.target.value; saveSettings(); };
+$('#model').onchange = e => { settings.model = e.target.value; saveSettings(); };
+$('#half').onchange = e => { settings.half = e.target.checked; saveSettings(); };
+$('#moreMn').onchange = e => { settings.moreMn = e.target.checked; saveSettings(); };
+$('#showKey').onclick = () => { const k = $('#key'); const h = k.type === 'password'; k.type = h ? 'text' : 'password'; $('#showKey').textContent = h ? 'Нуух' : 'Харах'; };
+$('#saveKey').onclick = async () => { const k = $('#key').value.trim(); LS.set('key', k); LS.del('liveModels'); toast(k ? 'Түлхүүр хадгалагдлаа' : 'Түлхүүр устгагдлаа'); if (k) testKey(); };
+$('#testKey').onclick = () => { LS.set('key', $('#key').value.trim()); testKey(); };
+$('#clrWords').onclick = () => confirmBtn($('#clrWords'), () => { words = []; sessions = []; saveWords(); LS.set('sessions', sessions); toast('Үгийн сан цэвэрлэгдлээ'); });
+$('#clrAll').onclick = () => confirmBtn($('#clrAll'), () => { try { Object.keys(localStorage).filter(k => k.startsWith('mia.')).forEach(k => localStorage.removeItem(k)); } catch {} location.reload(); });
+function confirmBtn(b, fn) { if (b.dataset.c) { fn(); delete b.dataset.c; return; } const t = b.textContent; b.dataset.c = 1; b.textContent = 'Итгэлтэй байна уу? Дахин дар'; setTimeout(() => { delete b.dataset.c; b.textContent = t; }, 3500); }
+
+function rankLive(n) {
+  let s = 0;
+  const v = n.match(/gemini-(\d+(?:\.\d+)?)/) || n.match(/live-(\d+(?:\.\d+)?)/);
+  if (v) s += parseFloat(v[1]) * 100;
+  if (/native-audio/.test(n)) s += 30;
+  if (/flash/.test(n)) s += 10;
+  if (/thinking|exp|tts|lite/.test(n)) s -= 20;
+  return s;
+}
+async function listModels(key) {
+  const r = await fetch(`${API}/models?pageSize=1000&key=${encodeURIComponent(key)}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error?.message || ('HTTP ' + r.status));
+  const ms = j.models || [];
+  const live = ms.filter(m => (m.supportedGenerationMethods || []).includes('bidiGenerateContent')).map(m => m.name.replace('models/', ''))
+    .filter(n => !/tts|image|embedding/.test(n)).sort((a, b) => rankLive(b) - rankLive(a));
+  const text = ms.filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''))
+    .filter(n => /flash/.test(n) && !/live|audio|tts|image|thinking|exp|preview/.test(n));
+  const pick = text.find(n => n === 'gemini-flash-lite-latest') || text.find(n => /lite/.test(n) && /gemini-(2\.5|3)/.test(n)) || text.find(n => n === 'gemini-flash-latest') || text.find(n => /gemini-(2\.5|3)/.test(n)) || text[0] || 'gemini-2.5-flash-lite';
+  LS.set('liveModels', live); LS.set('textModel', pick);
+  return { live, text: pick };
+}
+async function testKey() {
+  const key = getKey(); if (!key) return;
+  $('#keyMsg').textContent = 'Шалгаж байна…';
+  try {
+    const { live } = await listModels(key);
+    fillModels();
+    $('#keyMsg').textContent = live.length ? `✅ Түлхүүр ажиллаж байна. Ярианы загвар: ${live[0]}` : '⚠️ Түлхүүр ажиллаж байна, гэхдээ ярианы (Live) загвар олдсонгүй.';
+  } catch (e) { $('#keyMsg').textContent = '❌ ' + humanErr(e.message); }
+}
+function humanErr(m = '') {
+  if (/API key not valid|API_KEY_INVALID|invalid api key/i.test(m)) return 'API түлхүүр буруу байна. Дахин хуулж оруулна уу.';
+  if (/quota|RESOURCE_EXHAUSTED|rate/i.test(m)) return 'Үнэгүй хэрэглээний хязгаар түр дууссан. Хэсэг хүлээгээд дахин оролдоно уу.';
+  if (/permission|PERMISSION_DENIED/i.test(m)) return 'Энэ түлхүүрт эрх хүрэхгүй байна.';
+  if (/location|region|not supported/i.test(m)) return 'Энэ бүс нутагт үйлчилгээ нээгдээгүй байна.';
+  if (/Failed to fetch|NetworkError|network/i.test(m)) return 'Интернэт холболтоо шалгана уу.';
+  return 'Алдаа: ' + m;
+}
+
+/* ---------- Gemini text helper (translations, word extraction) ---------- */
+async function gemText(prompt) {
+  const key = getKey(); if (!key) throw new Error('no key');
+  let model = LS.get('textModel', '');
+  if (!model) { try { model = (await listModels(key)).text; } catch { model = 'gemini-2.5-flash-lite'; } }
+  const r = await fetch(`${API}/models/${model}:generateContent?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: .2, responseMimeType: 'application/json' } }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error?.message || r.status);
+  const t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+  return JSON.parse(t.replace(/^```(json)?|```$/g, ''));
+}
+
+/* ---------- word popup ---------- */
+let popWord = '', popMn = '';
+const cache = LS.get('dict', {});
+function norm(w) { return w.toLowerCase().replace(/[’‘]/g, "'").replace(/^[^a-z']+|[^a-z']+$/g, ''); }
+function localLookup(w) {
+  if (DICT[w]) return DICT[w];
+  if (cache[w]) return cache[w];
+  const my = words.find(x => x.en.toLowerCase() === w); if (my && my.mn) return my.mn;
+  for (const [suf, add] of [["'s",''],['s',''],['es',''],['ies','y'],['ed',''],['ed','e'],['ing',''],['ing','e'],["n't",'']]) {
+    if (w.endsWith(suf)) { const b = w.slice(0, -suf.length) + add; if (DICT[b]) return DICT[b]; if (cache[b]) return cache[b]; }
+  }
+  return '';
+}
+async function openPop(word, ctx) {
+  const w = norm(word); if (!w) return;
+  popWord = w; popMn = localLookup(w);
+  $('#pw').textContent = w; $('#pm').textContent = popMn || 'Орчуулж байна…'; $('#pn').textContent = '';
+  $('#padd').textContent = words.some(x => x.en.toLowerCase() === w) ? 'Нэмэгдсэн ✓' : 'Нэмэх';
+  $('#pop').hidden = false;
+  speak(w);
+  if (!popMn) {
+    try {
+      const j = await gemText(`You are an English–Mongolian dictionary for a beginner. Give the Mongolian (Cyrillic) meaning of the English word "${w}" as used in this sentence: "${ctx}". Reply JSON: {"mn":"short Mongolian meaning (1-4 words)","note":"very short Mongolian usage note or empty"}`);
+      if (popWord !== w) return;
+      popMn = j.mn || ''; cache[w] = popMn; LS.set('dict', cache);
+      $('#pm').textContent = popMn || '—'; $('#pn').textContent = j.note || '';
+    } catch (e) { if (popWord === w) $('#pm').textContent = getKey() ? 'Орчуулга олдсонгүй' : 'Орчуулахын тулд API түлхүүр хэрэгтэй'; }
+  }
+}
+$('#pclose').onclick = () => { $('#pop').hidden = true; document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); };
+$('#pop').addEventListener('click', e => { if (e.target.id === 'pop') $('#pclose').click(); });
+$('#psay').onclick = () => speak(popWord);
+$('#padd').onclick = () => { if (addWord(popWord, popMn, { sess: cur?.id })) { cur?.words.add(popWord); toast('Үгийн санд нэмэгдлээ'); } $('#padd').textContent = 'Нэмэгдсэн ✓'; };
+$('#subs').addEventListener('click', e => { const s = e.target.closest('.w'); if (!s) return; document.querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); s.classList.add('on'); openPop(s.textContent, s.closest('.msg').textContent); });
+
+/* ---------- subtitles ---------- */
+let bubble = { mia: null, me: null };
+function wrapWords(t) { return t.split(/(\s+)/).map(p => /[A-Za-z]/.test(p) && !/[А-Яа-яЁёӨөҮү]/.test(p) ? `<span class="w">${esc(p)}</span>` : esc(p)).join(''); }
+function addText(who, txt) {
+  if (!txt) return;
+  if (who === 'mia') bubble.me = null; else bubble.mia = null;
+  let b = bubble[who];
+  if (!b) { b = document.createElement('div'); b.className = 'msg ' + who; b.dataset.t = ''; $('#subs').append(b); bubble[who] = b; }
+  b.dataset.t += txt;
+  b.innerHTML = wrapWords(b.dataset.t.replace(/^\s+/, ''));
+  $('#subs').scrollTop = $('#subs').scrollHeight;
+}
+function sysMsg(t) { const d = document.createElement('div'); d.className = 'msg sys'; d.textContent = t; $('#subs').append(d); bubble.mia = bubble.me = null; $('#subs').scrollTop = $('#subs').scrollHeight; }
+const setStatus = t => $('#status').textContent = t;
+
+/* ---------- audio ---------- */
+let actx = null, micStream = null, micNode = null, micSrc = null, analyser = null, nextT = 0, playing = [], micOn = true, muteUntilTurn = false;
+const WORKLET = `class C extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.t=0;this.o=new Int16Array(1600);this.n=0;this.s=0}
+process(i){const c=i[0]&&i[0][0];if(!c)return true;let t=this.t;while(t<c.length){const k=t|0,f=t-k,a=c[k],b=k+1<c.length?c[k+1]:a;let v=a+(b-a)*f;v=v<-1?-1:v>1?1:v;this.s+=v*v;this.o[this.n++]=v*32767;if(this.n===1600){this.port.postMessage({pcm:this.o.buffer,rms:Math.sqrt(this.s/1600)},[this.o.buffer]);this.o=new Int16Array(1600);this.n=0;this.s=0}t+=this.r}this.t=t-c.length;return true}}
+registerProcessor('cap',C)`;
+async function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  await actx.resume();
+  try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch {}
+  analyser = actx.createAnalyser(); analyser.fftSize = 256; analyser.connect(actx.destination);
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+  await actx.audioWorklet.addModule(url);
+  micSrc = actx.createMediaStreamSource(micStream);
+  micNode = new AudioWorkletNode(actx, 'cap');
+  const sink = actx.createGain(); sink.gain.value = 0;
+  micSrc.connect(micNode); micNode.connect(sink); sink.connect(actx.destination);
+  micNode.port.onmessage = e => onMic(e.data);
+}
+const speaking = () => actx && nextT > actx.currentTime + 0.05;
+function onMic({ pcm, rms }) {
+  const send = micOn && !(settings.half && (speaking() || Date.now() < (onMic.tail || 0)));
+  if (speaking()) onMic.tail = Date.now() + 400;
+  $('#mic').style.setProperty('--lvl', send ? Math.min(1, rms * 8).toFixed(2) : 0);
+  if (send && cur?.ready) cur.send({ realtimeInput: { audio: { data: b64(pcm), mimeType: 'audio/pcm;rate=16000' } } });
+}
+function b64(buf) { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+function play(data) {
+  if (muteUntilTurn || !actx) return;
+  const bin = atob(data), n = bin.length >> 1, f = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v >= 32768) v -= 65536; f[i] = v / 32768; }
+  const buf = actx.createBuffer(1, n, 24000); buf.copyToChannel(f, 0);
+  const s = actx.createBufferSource(); s.buffer = buf; s.connect(analyser);
+  const t = Math.max(actx.currentTime + 0.04, nextT); s.start(t); nextT = t + buf.duration;
+  playing.push(s); s.onended = () => { playing = playing.filter(x => x !== s); };
+}
+function stopPlayback() { for (const s of playing) try { s.stop(); } catch {} playing = []; nextT = actx ? actx.currentTime : 0; }
+function animate() {
+  if (!cur) return;
+  let l = 0;
+  if (analyser) { const d = new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(d); for (const v of d) l = Math.max(l, Math.abs(v - 128)); }
+  const ry = 3 + Math.min(10, l / 6);
+  document.querySelectorAll('.shead .face').forEach(f => f.style.setProperty('--ry', ry));
+  for (const m of document.querySelectorAll('#miaface .mouth')) m.setAttribute('ry', ry.toFixed(1));
+  if (cur.ready) setStatus(speaking() ? 'Mia ярьж байна…' : micOn ? 'Таныг сонсож байна…' : 'Микрофон унтарсан');
+  requestAnimationFrame(animate);
+}
+
+/* ---------- system prompt ---------- */
+function buildPrompt(rv) {
+  const L = LEVELS.find(l => l.id === level);
+  const T = [...L.topics, FREE].find(t => t[0] === topic) || L.topics[0];
+  const known = words.slice(-60).map(w => w.en).join(', ');
+  return `You are Mia, a warm, cheerful, patient personal English tutor. You are talking by voice with one adult learner from Mongolia. Mongolian is their native language. They are an officer at Mongolia's court decision enforcement agency (ШШГЕГ). They are a beginner in English.
+
+LEVEL: ${L.en}. TOPIC for today: ${T[2]}.
+
+HOW YOU SPEAK:
+- Speak slowly and clearly. Use very simple English: short sentences (5-8 words), common words, present tense when possible.
+- Ask ONLY ONE question at a time, then stop and wait for the answer. Keep each turn short (1-3 short sentences).
+- Be warm and encouraging. Praise effort often ("Great job!", "Very good!").
+- When the learner makes a mistake: first say the correct sentence in English, then explain very briefly in Mongolian (one short sentence), then ask them to say it again. Do not correct every tiny thing; focus on one important mistake at a time.
+- When the learner speaks Mongolian (or mixes Mongolian): say in Mongolian that this is how you say it in English, say the English sentence slowly, and ask them to repeat it ("Please repeat after me: ...").
+- If they do not understand, say it again more simply, then explain in Mongolian.
+- Your explanations in Mongolian must be short. Most of your speech should be English.${settings.moreMn ? '\n- Give a short Mongolian translation for every new word you introduce.' : ''}
+- Teach 5-8 useful new words or phrases this session, connected to the topic and to the learner's real life and job. Introduce them one by one, with a tiny example, and have the learner use each one.
+- Whenever you teach or correct a word or short phrase, call the function save_word with the English word/phrase and its Mongolian meaning (Cyrillic). Do this silently, do not talk about the function.
+- Never use long lists, markdown, or emojis. This is a spoken conversation.
+${level === 3 ? '- Use correct terms for Mongolian civil enforcement: debtor (төлбөр төлөгч), creditor (төлбөр авагч), enforcement officer (шийдвэр гүйцэтгэгч), court decision (шүүхийн шийдвэр), writ of execution (гүйцэтгэх хуудас), seizure / attachment of assets (хөрөнгө битүүмжлэх, хураах), travel ban (хилээр гарахыг түр хориглох), auction (дуудлага худалдаа), salary deduction (цалингаас суутгах), deadline (хугацаа). Use realistic short role-plays (for example: you are a debtor, the learner is the officer).\n' : ''}
+SESSION START:
+${rv.length ? `- First, greet the learner warmly by voice, then do a short, fun review of words from the previous session: ${rv.map(w => w.en + (w.mn ? ' (' + w.mn + ')' : '')).join(', ')}. Ask about 3-5 of them, one at a time (for example: "What is 'X' in English?" said in Mongolian, or ask them to use the word in a short sentence). Then move on to today's topic.` : '- This is the first session. Greet the learner warmly, say your name, and start with the easiest part of today\'s topic.'}
+${known ? `Words the learner has already studied: ${known}.` : ''}
+Start speaking now.`;
+}
+
+/* ---------- live session ---------- */
+let cur = null;
+const FALLBACK_MODELS = ['gemini-2.5-flash-native-audio-preview-12-2025', 'gemini-2.5-flash-native-audio-preview-09-2025', 'gemini-live-2.5-flash-preview', 'gemini-2.0-flash-live-001'];
+async function modelCandidates() {
+  let live = LS.get('liveModels', []);
+  if (!live.length) { try { live = (await listModels(getKey())).live; } catch {} }
+  const c = [settings.model, ...live, ...FALLBACK_MODELS].filter(Boolean);
+  return [...new Set(c)].slice(0, 5);
+}
+$('#start').onclick = async () => {
+  if (!getKey()) { toast('Эхлээд API түлхүүрээ оруулна уу'); go('set'); return; }
+  $('#subs').innerHTML = ''; bubble = { mia: null, me: null };
+  $('#ses').hidden = false; document.body.style.overflow = 'hidden';
+  setStatus('Микрофон бэлдэж байна…');
+  try { await initAudio(); }
+  catch (e) { sysMsg('Микрофон ашиглах зөвшөөрөл өгөгдсөнгүй. Хөтчийн тохиргооноос микрофоныг зөвшөөрнө үү. Та доорх ⌨️ товчоор бичиж ярилцаж болно.'); console.warn(e); }
+  const rv = reviewWords();
+  const L = LEVELS.find(l => l.id === level), T = [...L.topics, FREE].find(t => t[0] === topic);
+  sysMsg(`${L.name} түвшин · ${T ? T[1] : ''}`);
+  cur = { id: 's' + Date.now(), words: new Set(), transcript: [], ready: false, handle: null, models: await modelCandidates(), mi: 0, tools: true, closed: false, started: Date.now(), prompt: buildPrompt(rv), greeted: false };
+  micOn = true; $('#mic').classList.remove('off'); muteUntilTurn = false;
+  connect();
+  requestAnimationFrame(animate);
+};
+function connect() {
+  const s = cur; if (!s || s.closed) return;
+  const model = s.models[s.mi];
+  setStatus('Холбогдож байна…');
+  const ws = new WebSocket(`wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(getKey())}`);
+  s.ws = ws; s.ready = false; s.gotSetup = false;
+  s.send = o => { if (ws.readyState === 1) ws.send(JSON.stringify(o)); };
+  ws.onopen = () => {
+    const setup = {
+      model: 'models/' + model,
+      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: settings.voice } } } },
+      systemInstruction: { parts: [{ text: s.prompt }] },
+      inputAudioTranscription: {}, outputAudioTranscription: {},
+      sessionResumption: s.handle ? { handle: s.handle } : {},
+      contextWindowCompression: { slidingWindow: {} }
+    };
+    if (s.tools) setup.tools = [{ functionDeclarations: [{ name: 'save_word', description: 'Save a new English word or short phrase the learner just studied to their personal word list.', parameters: { type: 'OBJECT', properties: { english: { type: 'STRING', description: 'English word or short phrase' }, mongolian: { type: 'STRING', description: 'Mongolian meaning in Cyrillic' } }, required: ['english', 'mongolian'] } }] }];
+    s.send({ setup });
+  };
+  ws.onmessage = async ev => {
+    let m; try { m = JSON.parse(typeof ev.data === 'string' ? ev.data : await ev.data.text()); } catch { return; }
+    handle(s, m);
+  };
+  ws.onclose = ev => {
+    if (s !== cur || s.closed) return;
+    s.ready = false;
+    const reason = ev.reason || '';
+    console.warn('ws close', ev.code, reason);
+    if (!s.gotSetup) {
+      if (/key|API_KEY|quota|RESOURCE_EXHAUSTED|PERMISSION|location/i.test(reason)) { sysMsg(humanErr(reason)); setStatus('Холболт тасарсан'); return; }
+      if (s.tools && /tool|function/i.test(reason)) { s.tools = false; return connect(); }
+      if (s.mi < s.models.length - 1) { s.mi++; return connect(); }
+      sysMsg('Mia-тай холбогдож чадсангүй. ' + (reason ? humanErr(reason) : 'Интернэт холболтоо шалгаад дахин оролдоно уу.'));
+      setStatus('Холбогдсонгүй'); return;
+    }
+    if (s.retries > 4) { sysMsg('Холболт тасарлаа. “Дуусгах” дараад дахин эхлүүлнэ үү.'); setStatus('Холболт тасарсан'); return; }
+    s.retries = (s.retries || 0) + 1;
+    setStatus('Дахин холбогдож байна…');
+    setTimeout(connect, 600);
+  };
+}
+function handle(s, m) {
+  if (m.setupComplete) {
+    s.gotSetup = true; s.ready = true; LS.set('workingModel', s.models[s.mi]);
+    if (!s.greeted) { s.greeted = true; s.send({ realtimeInput: { text: 'Hello Mia! (The lesson starts now. Please greet me and begin.)' } }); }
+  }
+  if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) s.handle = m.sessionResumptionUpdate.newHandle;
+  if (m.goAway) { try { s.ws.close(); } catch {} }
+  const c = m.serverContent;
+  if (c) {
+    if (c.interrupted) { stopPlayback(); muteUntilTurn = false; }
+    for (const p of c.modelTurn?.parts || []) {
+      if (p.inlineData?.data && /audio/.test(p.inlineData.mimeType || 'audio')) play(p.inlineData.data);
+    }
+    if (c.inputTranscription?.text) { addText('me', c.inputTranscription.text); s.transcript.push('Learner: ' + c.inputTranscription.text); }
+    if (c.outputTranscription?.text) { if (!muteUntilTurn) addText('mia', c.outputTranscription.text); s.transcript.push('Mia: ' + c.outputTranscription.text); }
+    if (c.turnComplete) { muteUntilTurn = false; bubble.mia = null; bubble.me = null; }
+  }
+  if (m.toolCall?.functionCalls) {
+    const resp = m.toolCall.functionCalls.map(fc => {
+      if (fc.name === 'save_word') {
+        const en = fc.args?.english, mn = fc.args?.mongolian;
+        if (en) { if (addWord(en, mn, { sess: s.id })) toast('📘 Шинэ үг: ' + en + ' — ' + (mn || '')); s.words.add(String(en).trim()); }
+      }
+      return { id: fc.id, name: fc.name, response: { result: 'saved' } };
+    });
+    s.send({ toolResponse: { functionResponses: resp } });
+  }
+}
+$('#mic').onclick = () => {
+  micOn = !micOn; $('#mic').classList.toggle('off', !micOn);
+  if (!micOn) cur?.send({ realtimeInput: { audioStreamEnd: true } });
+};
+$('#replay').onclick = () => { if (speaking()) { stopPlayback(); muteUntilTurn = true; onMic.tail = 0; toast('Одоо та ярина уу'); } };
+$('#kbd').onclick = () => { const f = $('#txtf'); f.hidden = !f.hidden; if (!f.hidden) $('#txt').focus(); };
+$('#txtf').addEventListener('submit', e => {
+  e.preventDefault(); const t = $('#txt').value.trim(); if (!t || !cur?.ready) return;
+  stopPlayback(); muteUntilTurn = false;
+  bubble.me = null; addText('me', t); bubble.me = null; cur.transcript.push('Learner: ' + t);
+  cur.send({ realtimeInput: { text: t } }); $('#txt').value = '';
+});
+$('#end').onclick = endSession;
+async function endSession() {
+  const s = cur; if (!s) return;
+  s.closed = true; cur = null;
+  try { s.ws?.close(); } catch {}
+  stopPlayback();
+  try { micStream?.getTracks().forEach(t => t.stop()); } catch {}
+  try { await actx?.close(); } catch {}
+  actx = null; micStream = null;
+  $('#ses').hidden = true; document.body.style.overflow = '';
+  const talked = s.transcript.length > 2;
+  if (talked && getKey()) {
+    toast('Хичээлийн үгсийг хадгалж байна…', 4000);
+    try {
+      const j = await gemText(`Below is a transcript of a short English lesson between tutor Mia and a Mongolian beginner. List the useful English words or short phrases that were taught, practiced, or corrected in this lesson (max 10, skip trivial words like "hello", "yes"). For each give the Mongolian meaning in Cyrillic. Reply JSON: {"words":[{"en":"...","mn":"..."}]}\n\nTRANSCRIPT:\n${s.transcript.join('\n').slice(-12000)}`);
+      for (const w of j.words || []) { addWord(w.en, w.mn, { sess: s.id }); s.words.add(String(w.en).trim()); }
+    } catch (e) { console.warn(e); }
+  }
+  if (talked || s.words.size) {
+    sessions.push({ id: s.id, date: Date.now(), level, topic, words: [...s.words] });
+    sessions = sessions.slice(-50); LS.set('sessions', sessions);
+    toast(s.words.size ? `Сайн байлаа! ${s.words.size} үг хадгалагдлаа 🎉` : 'Сайн байлаа! 🎉');
+  }
+  renderHome();
+}
+window.addEventListener('beforeunload', () => { if (cur) { try { cur.ws.close(); } catch {} } });
+
+go('home');
+}
+</script>
+</body>
+</html>
