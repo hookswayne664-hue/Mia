@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff6a3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mia">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186/build/three.module.js/+esm","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186/examples/jsm/","talkinghead":"https://cdn.jsdelivr.net/gh/met4citizen/TalkingHead@1.8/modules/talkinghead.mjs"}}</script>
 <title>Mia — англи хэлний багш</title>
 <meta name="description" content="Mia бол дуу хоолойгоор ярилцдаг англи хэлний хувийн багш.">
@@ -211,7 +217,12 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
         <label class="sw"><span>Монгол тайлбарыг ихэсгэх<br><small class="note">Mia шинэ үг бүрийг монголоор тайлбарлана.</small></span><input type="checkbox" id="moreMn"></label>
       </div>
       <div class="card stack" style="margin-top:0">
-        <p style="margin:0;font-weight:800">Өгөгдөл</p>
+        <p style="margin:0;font-weight:800">Нөөц (санах ой, үгийн сан, суралцагчид)</p>
+        <p class="note" style="margin:0" id="bkInfo"></p>
+        <div class="row2"><button class="btn pri" id="bkSave" type="button">Нөөц хадгалах</button><button class="btn" id="bkLoad" type="button">Нөөцөөс сэргээх</button></div>
+        <input type="file" id="bkFile" accept=".json,application/json" hidden>
+        <p class="note" style="margin:0">«Нөөц хадгалах» дарахад утсан дээр «Хуваалцах» цонх гарна — <b>Drive</b>-ийг сонговол Google Drive-д хадгалагдана. Өөр утас, компьютер дээр «Нөөцөөс сэргээх»-ээр тэр файлыг сонгоход бүх зүйл шилжинэ. Google түлхүүр нөөцөд орохгүй.</p>
+        <p style="margin:6px 0 0;font-weight:800">Өгөгдөл</p>
         <div class="row2"><button class="btn ghost" id="clrWords">Үгийн санг цэвэрлэх</button><button class="btn ghost" id="clrAll">Бүгдийг устгах</button></div>
       </div>
       <p class="note" style="margin:0">Багш нар Gemini Live API ашиглана. Таны Google түлхүүрээр ажилладаг тул Claude-ийн эрхээс хасагдахгүй. Үнэгүй түлхүүрт өдрийн хязгаар байдаг.</p>
@@ -508,7 +519,7 @@ function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesi
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 function renderSet() {
   $('#key').value = getKey();
-  renderVoices();
+  renderVoices(); bkInfo();
   const P = prof(); $('#pfTitle').textContent = pname(P); $('#pfName').value = P.name || ''; $('#pfAge').value = P.age || 'adult'; $('#pfAbout').value = P.about || ''; $('#pfDel').hidden = profiles.length < 2;
   $('#half').checked = settings.half; $('#moreMn').checked = settings.moreMn;
   fillModels();
@@ -520,6 +531,25 @@ function fillModels() {
 }
 $('#pfSave').onclick = () => { const P = prof(); P.name = $('#pfName').value.trim(); P.age = $('#pfAge').value; P.about = $('#pfAbout').value.trim(); LS.set('profiles', profiles); toast('Хадгалагдлаа'); renderSet(); };
 $('#pfDel').onclick = () => confirmBtn($('#pfDel'), () => { const id = pid; profiles = profiles.filter(p => p.id !== id); LS.set('profiles', profiles); LS.del(id + '.words'); LS.del(id + '.sessions'); LS.del(id + '.memory'); usePid(profiles[0].id); go('home'); });
+function bkInfo() { const d = LS.get('lastBackup', 0); $('#bkInfo').textContent = d ? 'Сүүлийн нөөц: ' + new Date(d).toLocaleDateString('mn-MN') : 'Нөөц хараахан хадгалаагүй байна.'; }
+$('#bkSave').onclick = async () => {
+  const data = {}; for (const k of Object.keys(localStorage)) if (k.startsWith('mia.') && k !== 'mia.key' && k !== 'mia.liveModels') data[k] = localStorage.getItem(k);
+  const d = new Date(), name = `Mia-нөөц-${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}.json`;
+  const file = new File([JSON.stringify({ app: 'mia', v: 1, date: Date.now(), data })], name, { type: 'application/json' });
+  let ok = false;
+  try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: name }); ok = true; } } catch (e) { if (e.name === 'AbortError') return; }
+  if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  LS.set('lastBackup', Date.now()); bkInfo(); toast('Нөөц хадгалагдлаа');
+};
+$('#bkLoad').onclick = () => $('#bkFile').click();
+$('#bkFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); if (j.app !== 'mia' || !j.data) throw 0;
+    for (const [k, v] of Object.entries(j.data)) if (k.startsWith('mia.') && k !== 'mia.key') localStorage.setItem(k, v);
+    toast('Сэргээлээ'); setTimeout(() => location.reload(), 900);
+  } catch { toast('Энэ файл Mia-гийн нөөц биш байна'); }
+};
 const saveSettings = () => LS.set('settings', settings);
 $('#model').onchange = e => { settings.model = e.target.value; saveSettings(); };
 $('#half').onchange = e => { settings.half = e.target.checked; saveSettings(); };
@@ -914,6 +944,7 @@ ${s.transcript.join('\n').slice(-14000)}`);
     sessions.push({ id: s.id, date: Date.now(), level, topic, words: [...s.words] });
     sessions = sessions.slice(-50); LS.set(wk('sessions'), sessions);
     toast(s.words.size ? `Сайн байлаа! ${s.words.size} үг хадгалагдлаа 🎉` : 'Сайн байлаа! 🎉');
+    if (Date.now() - LS.get('lastBackup', 0) > 7 * 86400000) setTimeout(() => toast('Санах ойгоо алдахгүйн тулд Тохиргоо → «Нөөц хадгалах»', 5000), 3000);
   }
   renderHome();
 }
