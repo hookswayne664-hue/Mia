@@ -76,7 +76,7 @@ nav.tabs svg{width:24px;height:24px}
 .ptitle{font-size:30px;font-weight:900;margin:calc(20px + env(safe-area-inset-top)) 0 4px}
 label.f{display:grid;gap:6px;font-weight:800}
 input[type=text],input[type=password],select{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16px}
-.keyrow{display:flex;gap:8px}.keyrow input{flex:1}
+.keyrow{display:flex;gap:8px;align-items:center}.keyrow input,.keyrow select{flex:1;min-width:0}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
 .sw input{width:26px;height:26px;accent-color:var(--or);flex:none}
 ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:4px 0}
@@ -189,7 +189,9 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
           </ol></details>
       </div>
       <div class="card stack" style="margin-top:0">
-        <p class="note" style="margin:0">Хоолой нь сонгосон багшаас хамаарна (Нүүр хуудаснаас багшаа сонгоно).</p>
+        <p style="margin:0;font-weight:800">Багшийн хоолой</p>
+        <p class="note" style="margin:0">▶ дарж сонсоод, таалагдсан хоолойгоо сонгоно. Шинэ хоолой дараагийн хичээлээс эхэлнэ.</p>
+        <div id="vrows" class="stack" style="gap:10px"></div>
         <label class="f" for="model">Загвар (model)
           <select id="model"><option value="">Автоматаар сонгох</option></select></label>
         <label class="sw"><span>Чихэвчгүй горим<br><small class="note">Mia ярьж байхад микрофон түр хаагдана. Утасны чанга яригчаар сонсоход цуурайг арилгана.</small></span><input type="checkbox" id="half"></label>
@@ -273,7 +275,37 @@ const TUTORS = [
     persona: 'You are James, a calm, friendly and precise British tutor of business and legal English (British spelling and vocabulary). You chat about the learner\'s real work: meetings, presentations, formal emails, cooperation with foreign partners and the language of court-decision enforcement. You suggest more professional wording ("In a formal email you could say: ...") and briefly explain the difference. English only, except one short Mongolian word when a legal term is unclear.' }
 ];
 let tutorId = LS.get('tutor', 'mia');
-const tutor = () => TUTORS.find(t => t.id === tutorId) || TUTORS[0];
+const tutorBase = () => TUTORS.find(t => t.id === tutorId) || TUTORS[0];
+const tutor = () => { const t = tutorBase(); const v = (LS.get('voices', {}) || {})[t.id]; return v ? { ...t, voice: v } : t; };
+const VOICES = [['Aoede','хөнгөн, эелдэг (эм)'],['Kore','тод, итгэлтэй (эм)'],['Leda','залуу (эм)'],['Zephyr','гэгээлэг (эм)'],['Callirrhoe','тайван (эм)'],['Autonoe','гэгээлэг (эм)'],['Despina','зөөлөн, жигд (эм)'],['Erinome','тод (эм)'],['Laomedeia','сэргэлэн (эм)'],['Achernar','зөөлөн (эм)'],['Gacrux','төлөв (эм)'],['Pulcherrima','шулуун (эм)'],['Vindemiatrix','эелдэг (эм)'],['Sulafat','дулаахан (эм)'],['Charon','мэдээлэх өнгөтэй (эр)'],['Puck','сэргэлэн (эр)'],['Orus','тогтуун (эр)'],['Fenrir','догшин (эр)'],['Iapetus','тод (эр)'],['Umbriel','тайван (эр)'],['Algieba','зөөлөн (эр)'],['Algenib','сөөнгөдүү (эр)'],['Rasalgethi','мэдээлэх (эр)'],['Alnilam','тогтуун (эр)'],['Schedar','жигд (эр)'],['Achird','найрсаг (эр)'],['Zubenelgenubi','энгийн (эр)'],['Sadachbia','амьд (эр)'],['Sadaltager','мэдлэгтэй (эр)'],['Enceladus','амьсгалтай (эр)']];
+const SAMPLE = { mia: "Hi! I'm Mia. How was your day today? Tell me something fun!", saraa: 'Сайн байна уу! Би Сараа багш байна. Good morning гэдэг нь өглөөний мэнд гэсэн үг. Надтай хамт хэлээрэй: Good morning.', james: "Good afternoon. I'm James. Shall we practise writing a formal email today?" };
+function renderVoices() {
+  const vs = LS.get('voices', {}) || {};
+  $('#vrows').innerHTML = TUTORS.map(t => `<div class="keyrow" data-vt="${t.id}"><b style="min-width:58px">${esc(t.name)}</b><select aria-label="${esc(t.name)} хоолой">${VOICES.map(([v, d]) => `<option value="${v}"${(vs[t.id] || t.voice) === v ? ' selected' : ''}>${v} — ${d}</option>`).join('')}</select><button class="btn" type="button" aria-label="Сонсох">▶</button></div>`).join('');
+}
+let vAC = null, vSrc = null;
+async function sampleVoice(tid, voice, btn) {
+  const key = getKey(); if (!key) { toast('Эхлээд түлхүүрээ оруулна уу'); return; }
+  btn.disabled = true; btn.textContent = '…';
+  try {
+    vAC = vAC || new AudioContext(); await vAC.resume(); try { vSrc?.stop(); } catch {}
+    let j = null;
+    for (const m of ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts']) {
+      const r = await fetch(`${API}/models/${m}:generateContent?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: SAMPLE[tid] }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } }) });
+      j = await r.json(); if (r.ok) break;
+    }
+    const d = j?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+    if (!d) throw new Error(j?.error?.message || 'дуу ирсэнгүй');
+    const bin = atob(d), n = bin.length >> 1, f = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v >= 32768) v -= 65536; f[i] = v / 32768; }
+    const b = vAC.createBuffer(1, n, 24000); b.copyToChannel(f, 0);
+    vSrc = vAC.createBufferSource(); vSrc.buffer = b; vSrc.connect(vAC.destination); vSrc.start();
+  } catch (e) { toast('Сонсгож чадсангүй: ' + String(e.message || e).slice(0, 80)); }
+  btn.disabled = false; btn.textContent = '▶';
+}
+document.addEventListener('change', e => { const r = e.target.closest('[data-vt] select'); if (!r) return; const vs = LS.get('voices', {}) || {}; vs[r.closest('[data-vt]').dataset.vt] = r.value; LS.set('voices', vs); toast('Хоолой хадгалагдлаа'); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-vt] button'); if (!b) return; const row = b.closest('[data-vt]'); sampleVoice(row.dataset.vt, row.querySelector('select').value, b); });
 const AV = [];
 function mkAv(box, t) {
   box.innerHTML = '';
@@ -442,6 +474,7 @@ function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesi
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 function renderSet() {
   $('#key').value = getKey();
+  renderVoices();
   $('#half').checked = settings.half; $('#moreMn').checked = settings.moreMn;
   fillModels();
 }
