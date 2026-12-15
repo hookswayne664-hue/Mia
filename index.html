@@ -657,6 +657,7 @@ async function modelCandidates() {
   return [...new Set(c)].slice(0, 5);
 }
 $('#start').onclick = async () => {
+  if (cur || $('#start').dataset.busy) return; $('#start').dataset.busy = 1; setTimeout(() => delete $('#start').dataset.busy, 3000);
   if (!getKey()) { toast('Эхлээд API түлхүүрээ оруулна уу'); go('set'); return; }
   $('#subs').innerHTML = ''; bubble = { mia: null, me: null };
   $('#ses').hidden = false; document.body.style.overflow = 'hidden';
@@ -694,7 +695,7 @@ function connect() {
     s.send({ setup });
   };
   ws.onmessage = async ev => {
-    if (ws !== s.ws) return;
+    if (ws !== s.ws || s !== cur) { try { ws.close(); } catch {} return; }
     let m; try { m = JSON.parse(typeof ev.data === 'string' ? ev.data : await ev.data.text()); } catch { return; }
     handle(s, m);
   };
