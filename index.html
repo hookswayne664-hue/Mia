@@ -335,7 +335,7 @@ function load3d() {
     try {
       if (!document.createElement('canvas').getContext('webgl2')) throw new Error('no webgl2');
       const { TalkingHead } = await import('talkinghead');
-      if (!AV3.head) AV3.head = new TalkingHead($('#av3d'), { ttsEndpoint: null, lipsyncModules: [], cameraView: 'head', cameraRotateEnable: false, cameraPanEnable: false, cameraZoomEnable: false, avatarMood: 'happy', modelFPS: 30 });
+      if (!AV3.head) AV3.head = new TalkingHead($('#av3d'), { ttsEndpoint: null, lipsyncModules: [], cameraView: 'head', cameraRotateEnable: false, cameraPanEnable: false, cameraZoomEnable: false, avatarMood: 'happy', modelFPS: 24, modelPixelRatio: Math.min(1.5, devicePixelRatio || 1) });
       if (AV3.url !== t.glb.url) {
         AV3.ok = false; $('.stage').classList.remove('has3d');
         $('#av3dmsg').textContent = t.name + ' ирж байна… (анх удаа 10–20 секунд)';
@@ -633,7 +633,8 @@ function play(data) {
   for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v >= 32768) v -= 65536; f[i] = v / 32768; }
   const buf = actx.createBuffer(1, n, 24000); buf.copyToChannel(f, 0);
   const s = actx.createBufferSource(); s.buffer = buf; s.connect(analyser);
-  const t = Math.max(actx.currentTime + 0.04, nextT); s.start(t); nextT = t + buf.duration;
+  const lead = nextT < actx.currentTime + 0.02 ? 0.28 : 0.04;
+  const t = Math.max(actx.currentTime + lead, nextT); s.start(t); nextT = t + buf.duration;
   playing.push(s); s.onended = () => { playing = playing.filter(x => x !== s); };
 }
 function stopPlayback() { for (const s of playing) try { s.stop(); } catch {} playing = []; nextT = actx ? actx.currentTime : 0; }
