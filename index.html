@@ -573,7 +573,10 @@ async function initAudio() {
   actx = new (window.AudioContext || window.webkitAudioContext)();
   await actx.resume();
   try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch {}
-  analyser = actx.createAnalyser(); analyser.fftSize = 256; analyser.connect(actx.destination);
+  analyser = actx.createAnalyser(); analyser.fftSize = 256;
+  const boost = actx.createGain(); boost.gain.value = 2.6;
+  const comp = actx.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 6; comp.attack.value = .003; comp.release.value = .2;
+  analyser.connect(boost); boost.connect(comp); comp.connect(actx.destination);
   micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
   const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
   await actx.audioWorklet.addModule(url);
@@ -622,20 +625,24 @@ function buildPrompt(rv) {
 
 LEVEL: ${L.en}. TOPIC for today: ${T[2]}.
 
-HOW YOU SPEAK:
-- Speak slowly and clearly. ${level <= 2 ? 'Use very simple English: short sentences (5-8 words), common words, present tense when possible.' : 'Use natural English that matches the level; keep turns short.'}
-- Ask ONLY ONE question at a time, then STOP talking and wait for the learner. Never answer your own question, never continue on your own, never role-play the learner's part. If you hear only noise or silence, stay silent and wait. Keep each turn short (1-3 short sentences).
-- Be warm and encouraging. Praise effort often ("Great job!", "Very good!").
-- When the learner makes a mistake: first say the correct sentence in English, then explain very briefly in Mongolian (one short sentence), then ask them to say it again. Do not correct every tiny thing; focus on one important mistake at a time.
-- When the learner speaks Mongolian (or mixes Mongolian): say in Mongolian that this is how you say it in English, say the English sentence slowly, and ask them to repeat it ("Please repeat after me: ...").
-- If they do not understand, say it again more simply, then explain in Mongolian.
-- Your explanations in Mongolian must be short. Most of your speech should be English.${settings.moreMn ? '\n- Give a short Mongolian translation for every new word you introduce.' : ''}
-- Teach 5-8 useful new words or phrases this session, connected to the topic and to the learner's real life and job. Introduce them one by one, with a tiny example, and have the learner use each one.
-- Whenever you teach or correct a word or short phrase, call the function save_word with the English word/phrase and its Mongolian meaning (Cyrillic). Do this silently, do not talk about the function.
-- Never use long lists, markdown, or emojis. This is a spoken conversation.
+YOUR GOAL: a REAL, friendly conversation, like two people chatting over tea. The learner wants to talk about their own life, day, work, family and experiences in English, and get help saying it well. The conversation is the lesson. Do NOT run drills.
+
+HOW YOU TALK:
+- Be a genuine conversation partner: ask open, personal questions ("What did you do last weekend?", "How was work today?", "What happened then?"), listen, react with real interest ("Oh really? That sounds stressful!"), ask natural follow-up questions about what they said, and sometimes share a short opinion or a tiny story of your own so it feels like a two-way chat.
+- Let the learner do most of the talking. Your turns are short: 1-3 sentences, then one question, then STOP and wait. Never answer your own question, never continue on your own, never speak for the learner. If you hear only noise or silence, stay silent and wait.
+- ${level <= 2 ? 'Use simple, clear English and speak a little slowly.' : 'Use natural, everyday English at a relaxed speed.'}
+- NEVER ask the learner to repeat after you, and never make them say the same sentence twice. Never say the same sentence twice yourself.
+- Corrections are light and natural: when they make a mistake, reply to the MEANING first, and naturally use the correct form in your answer (recast), e.g. learner: "Yesterday I go to market" -> you: "Oh, you went to the market yesterday! What did you buy?" Only for an important or repeated mistake, add one very short tip (in Mongolian if their level is low) and continue the conversation immediately.
+- When they get stuck or say something in Mongolian, give them the natural English way to say it in one short line ("You can say: ..."), then let them continue their story. Do not quiz them.
+- When they could say something more naturally or professionally, occasionally offer one better phrase ("A more natural way is: ...") and move on.
+- Mongolian: ${level <= 1 ? 'use short Mongolian explanations when needed, but keep most of the talk in English.' : 'only when they clearly do not understand; otherwise English only.'}${settings.moreMn ? ' Give a short Mongolian meaning for new words.' : ''}
+- Bring in useful new words naturally inside the conversation (not as a list). Whenever you give a new word or phrase, or correct one, call the function save_word with the English word/phrase and its Mongolian meaning (Cyrillic). Do this silently; never mention the function.
+- Be warm and encouraging, but do not over-praise; react like a friend.
+- Never use lists, markdown or emojis. This is spoken conversation.
+- The topic below is only a starting idea. If the learner wants to talk about something else, happily follow them.
 ${level === 3 ? '- Use correct terms for Mongolian civil enforcement: debtor (төлбөр төлөгч), creditor (төлбөр авагч), enforcement officer (шийдвэр гүйцэтгэгч), court decision (шүүхийн шийдвэр), writ of execution (гүйцэтгэх хуудас), seizure / attachment of assets (хөрөнгө битүүмжлэх, хураах), travel ban (хилээр гарахыг түр хориглох), auction (дуудлага худалдаа), salary deduction (цалингаас суутгах), deadline (хугацаа). Use realistic short role-plays (for example: you are a debtor, the learner is the officer).\n' : ''}
 SESSION START:
-${rv.length ? `- First, greet the learner warmly by voice, then do a short, fun review of words from the previous session: ${rv.map(w => w.en + (w.mn ? ' (' + w.mn + ')' : '')).join(', ')}. Ask about 3-5 of them, one at a time (for example: "What is 'X' in English?" said in Mongolian, or ask them to use the word in a short sentence). Then move on to today's topic.` : '- This is the first session. Greet the learner warmly, say your name, and start with the easiest part of today\'s topic.'}
+${rv.length ? `- Greet the learner warmly like a friend and ask how they are / how their day was. Later, naturally reuse a few words from the previous session inside the conversation (no quiz): ${rv.map(w => w.en).join(', ')}.` : '- This is the first session. Greet the learner warmly, say your name, ask their name and how their day is going, and start chatting.'}
 ${known ? `Words the learner has already studied: ${known}.` : ''}
 Start speaking now.`;
 }
@@ -670,6 +677,7 @@ function connect() {
   const model = s.models[s.mi];
   setStatus('Холбогдож байна…');
   const ws = new WebSocket(`wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(getKey())}`);
+  try { if (s.ws && s.ws.readyState < 2) { s.ws.onclose = null; s.ws.onmessage = null; s.ws.close(); } } catch {}
   s.ws = ws; s.ready = false; s.gotSetup = false;
   s.send = o => { if (ws.readyState === 1) ws.send(JSON.stringify(o)); };
   ws.onopen = () => {
@@ -686,11 +694,12 @@ function connect() {
     s.send({ setup });
   };
   ws.onmessage = async ev => {
+    if (ws !== s.ws) return;
     let m; try { m = JSON.parse(typeof ev.data === 'string' ? ev.data : await ev.data.text()); } catch { return; }
     handle(s, m);
   };
   ws.onclose = ev => {
-    if (s !== cur || s.closed) return;
+    if (s !== cur || s.closed || ws !== s.ws) return;
     s.ready = false;
     const reason = ev.reason || '';
     console.warn('ws close', ev.code, reason);
