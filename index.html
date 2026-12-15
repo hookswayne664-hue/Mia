@@ -194,7 +194,7 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
         <div id="vrows" class="stack" style="gap:10px"></div>
         <label class="f" for="model">Загвар (model)
           <select id="model"><option value="">Автоматаар сонгох</option></select></label>
-        <label class="sw"><span>Чихэвчгүй горим<br><small class="note">Mia ярьж байхад микрофон түр хаагдана. Утасны чанга яригчаар сонсоход цуурайг арилгана.</small></span><input type="checkbox" id="half"></label>
+        <label class="sw"><span>Чихэвчгүй горим<br><small class="note">Багш ярьж байхад микрофон түр хаагдана. Утасны чанга яригчаар сонсоход цуурайг арилгана. Чихэвч зүүсэн бол унтраавал багшийн хоолой илүү тунгалаг сонсогдоно.</small></span><input type="checkbox" id="half"></label>
         <label class="sw"><span>Монгол тайлбарыг ихэсгэх<br><small class="note">Mia шинэ үг бүрийг монголоор тайлбарлана.</small></span><input type="checkbox" id="moreMn"></label>
       </div>
       <div class="card stack" style="margin-top:0">
@@ -610,7 +610,7 @@ async function initAudio() {
   const boost = actx.createGain(); boost.gain.value = 2.6;
   const comp = actx.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 6; comp.attack.value = .003; comp.release.value = .2;
   analyser.connect(boost); boost.connect(comp); comp.connect(actx.destination);
-  micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: !!settings.half, noiseSuppression: !!settings.half, autoGainControl: true, channelCount: 1 } });
   const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
   await actx.audioWorklet.addModule(url);
   micSrc = actx.createMediaStreamSource(micStream);
