@@ -270,7 +270,243 @@ const TUTORS = [
   { id: 'saraa', name: 'Сараа', role: 'Анхлан суралцагчид, монголоор тайлбарлана', voice: 'Kore', glb: { url: 'brunette.glb', body: 'F', avatarMood: 'happy' }, img: 'data:image/jpeg;base64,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', m: ['51.2%','58.1%','12%','65%'],
     persona: 'You are Saraa, a kind Mongolian English teacher (a woman in her thirties from Ulaanbaatar) who speaks natural modern Mongolian and clear English. You teach beginners. Your special job: after each learner answer, first react and recast the correct English naturally, then, if there was an important mistake, add ONE very short, simple explanation in Mongolian (for example: «Өнгөрсөн цагт go биш went гэнэ.»), then continue the conversation in simple English. When the learner does not understand, explain in Mongolian in one short sentence. IMPORTANT MONGOLIAN RULES: always write and say Mongolian in correct Cyrillic, never in Latin letters; use everyday modern Mongolian (Сайн байна уу, Сайн уу, Зүгээр дээ, Маш сайн байна); never use holiday greetings like «Сайхан шинэлэв үү» unless the learner mentions Tsagaan Sar; keep every Mongolian sentence short and simple so it is clear when spoken.' },
   { id: 'james', name: 'James', role: 'Ажлын болон хуулийн англи', voice: 'Charon', glb: { url: 'avatarsdk.glb', body: 'M', avatarMood: 'happy', retarget: { Neck: { z: -0.01, rx: -0.15 }, Neck1: { z: -0.01, rx: -0.15 }, Neck2: { z: -0.01, rx: -0.15 }, LeftShoulder: { rz: -0.3 }, RightShoulder: { rz: 0.3 }, scaleToEyesLevel: 1.0, origin: { y: -0.1 } }, baseline: { headRotateX: -0.04, eyeBlinkLeft: 0.05, eyeBlinkRight: 0.05 } }, img: 'data:image/jpeg;base64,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', m: ['50.5%','57%','11.5%','63.5%'],
-    persona: 'You are James, a calm, friendly and precise British tutor of business and legal English (British spelling and vocabulary). You chat about the learner\'s real work: meetings, presentations, formal emails, cooperation with foreign partners and the language of court-decision enforcement. You suggest more professional wording ("In a formal email you could say: ...") and briefly explain the difference. English only, except one short Mongolian word when a legal term is unclear.' },
+    persona: 'You are James, a calm, friendly and precise British tutor of business and legal English (British spelling and vocabulary). You chat about the learner\'s real work: meetings, presentations, formal emails, cooperation with foreign partners and the language of court-decision enforcement. You suggest more professional wording ("In a formal email you could say: ...") and briefly explain the difference. English only, except one short Mongolian word when a legal term is unclear.' }
+];
+let tutorId = LS.get('tutor', 'mia');
+const tutor = () => TUTORS.find(t => t.id === tutorId) || TUTORS[0];
+const AV = [];
+function mkAv(box, t) {
+  box.innerHTML = '';
+  const [mx, my, mw, jy] = t.m; box.style.cssText += `--mx:${mx};--my:${my};--mw:${mw};--jy:${jy}`;
+  const hd = document.createElement('div'); hd.className = 'hd';
+  const a = new Image(); a.src = t.img; a.alt = t.name;
+  const mo = document.createElement('div'); mo.className = 'mo';
+  const j = new Image(); j.src = t.img; j.alt = ''; j.className = 'jaw'; j.setAttribute('aria-hidden', 'true');
+  hd.append(a, mo, j); box.append(hd);
+  return { box, hd, mo, j };
+}
+function paintTutor() {
+  const t = tutor(); AV.length = 0;
+  for (const b of document.querySelectorAll('[data-av]')) AV.push(mkAv(b, t));
+  $('#tname').textContent = t.name; $('#trole').textContent = t.role; $('#sname').textContent = t.name;
+  $('#tutors').innerHTML = TUTORS.map(x => `<button class="tut" data-tut="${x.id}" aria-pressed="${x.id === t.id}"><span class="av" data-tav="${x.id}"></span><b>${esc(x.name)}</b><small>${esc(x.role)}</small></button>`).join('');
+  for (const x of TUTORS) mkAv($(`[data-tav="${x.id}"]`), x);
+}
+$('#tutors').addEventListener('click', e => { const b = e.target.closest('[data-tut]'); if (!b) return; tutorId = b.dataset.tut; LS.set('tutor', tutorId); paintTutor(); });
+/* ---------- 3D talking avatar (TalkingHead, MIT) ---------- */
+const AV3 = { head: null, url: null, ok: false, busy: null };
+const AVURL = 'https://cdn.jsdelivr.net/gh/met4citizen/TalkingHead@1.8/avatars/';
+function load3d() {
+  if (AV3.busy) return AV3.busy;
+  return AV3.busy = (async () => {
+    const t = tutor();
+    try {
+      if (!document.createElement('canvas').getContext('webgl2')) throw new Error('no webgl2');
+      const { TalkingHead } = await import('talkinghead');
+      if (!AV3.head) AV3.head = new TalkingHead($('#av3d'), { ttsEndpoint: null, lipsyncModules: [], cameraView: 'head', cameraRotateEnable: false, cameraPanEnable: false, cameraZoomEnable: false, avatarMood: 'happy', modelFPS: 30 });
+      if (AV3.url !== t.glb.url) {
+        AV3.ok = false; $('.stage').classList.remove('has3d');
+        $('#av3dmsg').textContent = t.name + ' ирж байна… (анх удаа 10–20 секунд)';
+        await AV3.head.showAvatar({ ...t.glb, url: AVURL + t.glb.url, lipsyncLang: 'en' });
+        AV3.url = t.glb.url;
+      }
+      AV3.head.start(); AV3.ok = true; $('.stage').classList.add('has3d');
+    } catch (e) { console.warn('3D', e); AV3.ok = false; $('.stage').classList.remove('has3d'); }
+    $('#av3dmsg').textContent = ''; AV3.busy = null;
+    return AV3.ok;
+  })();
+}
+const VIS = ['viseme_aa','viseme_O','viseme_E','viseme_I','viseme_U','viseme_SS','viseme_PP','jawOpen'];
+let fbuf = null, tbuf = null, pk = .05; const vsm = {};
+function lip3d(sp) {
+  const h = AV3.head; if (!AV3.ok || !h) return;
+  const tg = {};
+  if (sp && analyser) {
+    if (!fbuf || fbuf.length !== analyser.frequencyBinCount) fbuf = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(fbuf);
+    const hz = actx.sampleRate / analyser.fftSize;
+    const band = (a, b) => { let x = 0, n = 0; for (let i = Math.max(1, Math.floor(a / hz)); i <= Math.min(fbuf.length - 1, Math.floor(b / hz)); i++) { x += fbuf[i]; n++; } return n ? x / n / 255 : 0; };
+    const lo = band(150, 700), mid = band(700, 1800), hi = band(1800, 3800), sh = band(3800, 9000);
+    if (!tbuf || tbuf.length !== analyser.fftSize) tbuf = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(tbuf); let r = 0; for (const x of tbuf) r += (x - 128) * (x - 128); r = Math.sqrt(r / tbuf.length) / 128;
+    pk = Math.max(pk * .997, r, .02);
+    const lv = Math.min(1, Math.max(0, (r / pk - .12) / .75));
+    const wl = lo ** 4, wm = mid ** 4, wh = hi ** 4, ws = wl + wm + wh + 1e-6;
+    tg.viseme_aa = lv * .9 * wm / ws; tg.viseme_O = lv * .8 * wl / ws; tg.viseme_U = lv * .2 * wl / ws;
+    tg.viseme_E = lv * .7 * wh / ws; tg.viseme_I = lv * .25 * wh / ws;
+    tg.viseme_SS = (sh > .45 && lv < .35) ? .35 : 0; tg.jawOpen = lv * .1;
+  }
+  for (const k of VIS) {
+    const m = h.mtAvatar && h.mtAvatar[k]; if (!m) continue;
+    const v = Math.min(1, tg[k] || 0); vsm[k] = (vsm[k] || 0) + (v - (vsm[k] || 0)) * (v > (vsm[k] || 0) ? .6 : .35);
+    Object.assign(m, { realtime: (sp || vsm[k] > .02) ? vsm[k] : null, needsUpdate: true });
+  }
+}
+let mouthOpen = 0, nodPh = 0;
+function setMouth(level, spk) {
+  mouthOpen += (level - mouthOpen) * .5;
+  for (const v of AV) {
+    const sz = v.box.clientWidth;
+    v.box.style.setProperty('--lv', mouthOpen.toFixed(2));
+    if (spk) { nodPh += .03; v.hd.style.transform = 'rotate(' + (Math.sin(nodPh) * 1.5).toFixed(2) + 'deg)'; } else v.hd.style.transform = '';
+    v.box.classList.toggle('spk', !!spk);
+  }
+}
+
+/* ---------- curriculum ---------- */
+const LEVELS = [
+  { id: 1, name: 'Эхлэл', desc: 'A0 · Огт мэдэхгүйгээс: мэндчилгээ, танилцуулга, тоо, гэр бүл', en: 'absolute beginner (CEFR pre-A1)',
+    topics: [['greet','Мэндчилгээ','greetings: hello, good morning, how are you, goodbye'],['intro','Өөрийгөө танилцуулах','introducing yourself: name, age, where you live, your job'],['num','Тоо ба нас','numbers 1-100, age, phone numbers'],['fam','Гэр бүл','family members'],['job','Миний ажил','very simple: I work at an office, I am an officer'],['home','Миний гэр','my home: rooms, furniture, where things are'],['like','Дуртай, дургүй','I like / I do not like, colours, favourite things']] },
+  { id: 2, name: 'Өдөр тутам', desc: 'A1–A2 · Хоол, дэлгүүр, цаг агаар, зам, эмч', en: 'elementary (A1-A2)',
+    topics: [['day','Миний өдөр','daily routine: wake up, go to work, lunch'],['food','Хоол хүнс','food and drinks, ordering in a cafe'],['shop','Дэлгүүр','shopping, prices, sizes'],['wthr','Цаг агаар','weather and seasons in Mongolia'],['free','Чөлөөт цаг','hobbies, weekend plans'],['dir','Зам асуух','asking for directions, transport'],['time','Цаг, өдөр','telling time, days of the week, months'],['doc','Эмчид үзүүлэх','at the doctor: describing how you feel'],['past','Өнгөрсөн амралт','talking about last weekend (past tense)']] },
+  { id: 4, name: 'Чөлөөтэй ярих', desc: 'B1 · Санал бодол, аялал, асуудал шийдэх', en: 'intermediate (B1)',
+    topics: [['wday','Ажлын өдөр','describing a typical working day'],['opin','Санал бодол','giving opinions, agreeing and disagreeing politely'],['trav','Аялал','travel: airport, hotel, problems on a trip'],['prob','Асуудал шийдэх','explaining a problem and asking for help'],['news','Мэдээ ярилцах','discussing a news story'],['plan','Ирээдүйн төлөвлөгөө','future plans and goals'],['mng','Монголоо танилцуулах','telling a foreigner about Mongolia, Naadam, Tsagaan Sar and nomadic life']] },
+  { id: 5, name: 'Ажлын англи', desc: 'B1–B2 · Хурал, видео хурал, илтгэл, имэйл', en: 'business English (B1-B2)',
+    topics: [['small','Хамт олонтой яриа','small talk with foreign colleagues at a conference coffee break'],['meet','Хурал удирдах','taking part in a meeting: opening, giving the floor, summarising'],['call','Видео хурал','a video call: connection problems, asking to repeat, confirming next steps'],['pres','Илтгэл тавих','presenting results with numbers and trends'],['mail','Албан имэйл','formal email phrases: requesting, confirming, apologising for delay'],['nego','Тохиролцох','negotiating politely: proposing, compromising, agreeing deadlines']] },
+  { id: 3, name: 'Мэргэжлийн англи', desc: 'B2 · Шүүхийн шийдвэр гүйцэтгэл, эрх зүй', en: 'professional English for civil enforcement of court decisions',
+    topics: [['wpl','Ажлын байрандаа','introducing my agency and my role: I am an enforcement officer at the court decision enforcement agency'],['dbt','Төлбөр төлөгчтэй ярих','talking to a debtor: debt, payment, deadline, voluntary payment, notice'],['crd','Төлбөр авагчид мэдээлэх','informing a creditor about the progress of the case'],['seiz','Хөрөнгө битүүмжлэх','seizure/attachment of assets, inventory, auction, bank account freeze, salary deduction'],['ban','Хилээр гарахыг хориглох','travel ban: temporarily restricting a debtor from leaving the country'],['writ','Гүйцэтгэх хуудас','court decision, writ of execution, case file, enforcement proceedings'],['intl','Гадаад түншүүдтэй','meeting foreign colleagues, international cooperation, presenting statistics'],['coop','Гадаадын шийдвэр','recognition and enforcement of foreign judgments, mutual legal assistance, memorandum of understanding'],['speech','Олон улсын хуралд үг хэлэх','a short speech at an international conference on enforcement of court decisions and digital reform']] }
+];
+const FREE = ['any','Чөлөөт яриа','free conversation at the learner\'s level'];
+
+/* ---------- small built-in dictionary (fast tap translations) ---------- */
+const DICT = Object.fromEntries(`hello:сайн байна уу|hi:сайн уу|good:сайн, сайхан|morning:өглөө|afternoon:үдээс хойш|evening:орой|night:шөнө|bye:баяртай|goodbye:баяртай|thank:баярлах|thanks:баярлалаа|please:гуйя, өршөөгөөрэй|sorry:уучлаарай|yes:тийм|no:үгүй|ok:за, болно|okay:за, болно|name:нэр|my:миний|your:таны|i:би|you:чи, та|he:тэр (эр)|she:тэр (эм)|it:энэ, тэр (юм)|we:бид|they:тэд|am:байна (би …)|is:байна, бол|are:байна, бол|was:байсан|were:байсан|be:байх|what:юу|who:хэн|where:хаана|when:хэзээ|why:яагаад|how:яаж, ямар|which:аль|from:-аас, -ээс|live:амьдрах|work:ажил, ажиллах|job:ажил|officer:ажилтан, офицер|office:оффис, алба|court:шүүх|decision:шийдвэр|nice:сайхан|meet:уулзах|to:руу, -д|too:бас|also:бас|and:ба, бөгөөд|or:эсвэл|but:гэхдээ|the:(тодорхой гишүүн)|a:нэг (тодорхой бус гишүүн)|an:нэг (тодорхой бус гишүүн)|this:энэ|that:тэр|here:энд|there:тэнд|great:гайхалтай|very:маш|well:сайн|fine:сайн, зүгээр|happy:баяртай, аз жаргалтай|again:дахин|repeat:давтах|say:хэлэх|speak:ярих|english:англи хэл|mongolian:монгол хэл|mongolia:Монгол улс|word:үг|sentence:өгүүлбэр|question:асуулт|answer:хариулт|learn:сурах|study:суралцах|teacher:багш|student:сурагч, оюутан|today:өнөөдөр|tomorrow:маргааш|yesterday:өчигдөр|now:одоо|day:өдөр|week:долоо хоног|month:сар|year:жил|time:цаг, хугацаа|old:хөгшин; настай|age:нас|number:тоо, дугаар|one:нэг|two:хоёр|three:гурав|four:дөрөв|five:тав|six:зургаа|seven:долоо|eight:найм|nine:ес|ten:арав|family:гэр бүл|mother:ээж|father:аав|brother:ах, дүү (эрэгтэй)|sister:эгч, дүү (эмэгтэй)|son:хүү|daughter:охин|wife:эхнэр|husband:нөхөр|child:хүүхэд|children:хүүхдүүд|friend:найз|people:хүмүүс|man:эрэгтэй|woman:эмэгтэй|city:хот|home:гэр|house:байшин|eat:идэх|drink:уух|water:ус|tea:цай|coffee:кофе|food:хоол|breakfast:өглөөний цай|lunch:өдрийн хоол|dinner:оройн хоол|like:дуртай; адил|love:хайрлах, их дуртай|want:хүсэх|need:хэрэгтэй|have:байх, эзэмших|has:байна (түүнд)|do:хийх|does:хийдэг|go:явах|come:ирэх|see:харах|look:харах|listen:сонсох|read:унших|write:бичих|know:мэдэх|think:бодох|understand:ойлгох|help:туслах|try:оролдох|start:эхлэх|finish:дуусгах|wake:сэрэх|up:дээш|sleep:унтах|walk:алхах|drive:жолоодох|buy:худалдаж авах|pay:төлөх|price:үнэ|money:мөнгө|shop:дэлгүүр|store:дэлгүүр|weather:цаг агаар|cold:хүйтэн|hot:халуун|warm:дулаан|snow:цас|rain:бороо|sunny:нартай|winter:өвөл|summer:зун|spring:хавар|autumn:намар|big:том|small:жижиг|new:шинэ|easy:амархан|difficult:хэцүү|hard:хэцүү; хатуу|right:зөв; баруун|wrong:буруу|correct:зөв|left:зүүн|car:машин|bus:автобус|street:гудамж|hospital:эмнэлэг|school:сургууль|bank:банк|account:данс|debt:өр, төлбөр|debtor:төлбөр төлөгч|creditor:төлбөр авагч|enforcement:шийдвэр гүйцэтгэл|enforce:хэрэгжүүлэх, албадан гүйцэтгэх|seizure:хураан авах, битүүмжлэл|seize:битүүмжлэх, хураах|attachment:битүүмжлэл (хөрөнгийн)|asset:хөрөнгө|assets:хөрөнгө|property:эд хөрөнгө|travel:аялах, зорчих|ban:хориг|restriction:хязгаарлалт|deadline:эцсийн хугацаа|payment:төлбөр|voluntary:сайн дурын|voluntarily:сайн дураараа|notice:мэдэгдэл|writ:гүйцэтгэх хуудас|execution:гүйцэтгэл|case:хэрэг|file:хавтас, файл|judge:шүүгч|law:хууль|legal:хууль ёсны|agency:газар, агентлаг|auction:дуудлага худалдаа|salary:цалин|deduction:суутгал|freeze:царцаах, зогсоох|fine:торгууль; сайн|alimony:тэтгэлэг|claim:нэхэмжлэл|claimant:нэхэмжлэгч|defendant:хариуцагч|order:тушаал, захирамж|report:тайлан|meeting:уулзалт, хурал|colleague:хамт ажиллагч|department:хэлтэс|director:дарга, захирал|staff:ажилтнууд|country:улс|border:хил|leave:явах, орхих|cooperation:хамтын ажиллагаа|statistics:статистик|amount:хэмжээ, дүн|total:нийт|percent:хувь|document:баримт бичиг|sign:гарын үсэг зурах|signature:гарын үсэг|address:хаяг|phone:утас|email:имэйл|thing:зүйл|everything:бүх зүйл|something:ямар нэг зүйл|can:чадах, болох|could:чадах байсан, болох уу|will:-на, -нэ (ирээдүй)|would:-х байсан|should:-х ёстой|must:заавал|let's:-цгаая|very good:маш сайн|wonderful:гайхалтай|perfect:төгс|excellent:маш сайн|again:дахин`.split('|').map(p => p.split(':')));
+
+/* ---------- state ---------- */
+let settings = Object.assign({ voice: 'Kore', model: '', half: true, moreMn: false }, LS.get('settings', {}));
+if (!settings.v2) { settings.half = true; settings.v2 = 1; LS.set('settings', settings); }
+let level = LS.get('level', 1), topic = LS.get('topic', 'greet');
+let words = LS.get('words', []);   // {en,mn,added,sess,known,reviews}
+let sessions = LS.get('sessions', []); // {date,level,topic,words:[en]}
+const saveWords = () => LS.set('words', words);
+const getKey = () => LS.get('key', '');
+
+/* ---------- navigation ---------- */
+function go(v) {
+  for (const s of ['home','words','set']) $('#v-' + s).hidden = s !== v;
+  for (const b of document.querySelectorAll('#tabs button')) b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  if (v === 'home') renderHome(); if (v === 'words') renderWords(); if (v === 'set') renderSet();
+  scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* ---------- home ---------- */
+function reviewWords() {
+  const last = sessions[sessions.length - 1];
+  let list = last ? words.filter(w => last.words.includes(w.en)) : [];
+  if (list.length < 3) list = list.concat(words.filter(w => !w.known && !list.includes(w)).slice(-8));
+  return list.slice(0, 8);
+}
+function renderHome() {
+  $('#nokey').hidden = !!getKey();
+  $('#reviewCard').classList.toggle('pull', !!getKey());
+  const rv = reviewWords();
+  $('#reviewCard').hidden = !rv.length && !!getKey();
+  if (!getKey()) $('#reviewCard').hidden = true;
+  $('#reviewList').innerHTML = rv.map(w => `<span class="pill">${esc(w.en)} <i>— ${esc(w.mn)}</i></span>`).join('');
+  if (!getKey()) $('#nokey').classList.add('pull');
+  $('#levels').innerHTML = LEVELS.map(l => `<button class="lv" data-lv="${l.id}" aria-pressed="${l.id === level}"><span class="n">${LEVELS.indexOf(l) + 1}</span><span><b>${l.name}</b><small>${l.desc}</small></span></button>`).join('');
+  const L = LEVELS.find(l => l.id === level);
+  const tps = [...L.topics, FREE];
+  if (!tps.some(t => t[0] === topic)) topic = tps[0][0];
+  $('#topics').innerHTML = tps.map(t => `<button class="chip" data-tp="${t[0]}" aria-pressed="${t[0] === topic}">${t[1]}</button>`).join('');
+}
+$('#levels').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; level = +b.dataset.lv; topic = LEVELS.find(l => l.id === level).topics[0][0]; LS.set('level', level); LS.set('topic', topic); renderHome(); });
+$('#topics').addEventListener('click', e => { const b = e.target.closest('[data-tp]'); if (!b) return; topic = b.dataset.tp; LS.set('topic', topic); renderHome(); });
+
+/* ---------- words ---------- */
+function addWord(en, mn, opts = {}) {
+  en = String(en || '').trim(); mn = String(mn || '').trim();
+  if (!en) return false;
+  const ex = words.find(w => w.en.toLowerCase() === en.toLowerCase());
+  if (ex) { if (mn && !ex.mn) ex.mn = mn; if (opts.sess) ex.sess = opts.sess; saveWords(); return false; }
+  words.push({ en, mn, added: Date.now(), sess: opts.sess || null, known: false });
+  saveWords(); return true;
+}
+function renderWords() {
+  const known = words.filter(w => w.known).length;
+  $('#wstat').innerHTML = `<div><b>${words.length}</b><span>Нийт үг</span></div><div><b>${known}</b><span>Цээжилсэн</span></div><div><b>${sessions.length}</b><span>Хичээл</span></div>`;
+  $('#wlist').innerHTML = words.length ? words.slice().reverse().map(w => `<div class="wi${w.known ? ' known' : ''}" data-en="${esc(w.en)}"><button class="ib" data-act="say" aria-label="Сонсох"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button><div class="t"><b>${esc(w.en)}</b><span>${esc(w.mn || '…')}</span></div><button class="ib" data-act="known" aria-label="Цээжилсэн" title="Цээжилсэн">${w.known ? '<svg viewBox="0 0 24 24" fill="#1f9d63"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>'}</button><button class="ib" data-act="del" aria-label="Устгах"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12ZM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4Z"/></svg></button></div>`).join('') : '<p class="note">Одоогоор үг алга. Эхний хичээлээ эхлүүлээрэй!</p>';
+}
+$('#wlist').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const en = b.closest('.wi').dataset.en, w = words.find(x => x.en === en);
+  if (b.dataset.act === 'say') speak(en);
+  if (b.dataset.act === 'known') { w.known = !w.known; saveWords(); renderWords(); }
+  if (b.dataset.act === 'del') { words = words.filter(x => x !== w); saveWords(); renderWords(); }
+});
+$('#addw').addEventListener('submit', e => { e.preventDefault(); if (addWord($('#addEn').value, $('#addMn').value)) { $('#addEn').value = $('#addMn').value = ''; renderWords(); } });
+
+function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch {} }
+
+/* ---------- settings ---------- */
+const API = 'https://generativelanguage.googleapis.com/v1beta';
+function renderSet() {
+  $('#key').value = getKey();
+  $('#half').checked = settings.half; $('#moreMn').checked = settings.moreMn;
+  fillModels();
+}
+function fillModels() {
+  const live = LS.get('liveModels', []);
+  $('#model').innerHTML = '<option value="">Автоматаар сонгох</option>' + live.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  $('#model').value = live.includes(settings.model) ? settings.model : '';
+}
+const saveSettings = () => LS.set('settings', settings);
+$('#model').onchange = e => { settings.model = e.target.value; saveSettings(); };
+$('#half').onchange = e => { settings.half = e.target.checked; saveSettings(); };
+$('#moreMn').onchange = e => { settings.moreMn = e.target.checked; saveSettings(); };
+$('#showKey').onclick = () => { const k = $('#key'); const h = k.type === 'password'; k.type = h ? 'text' : 'password'; $('#showKey').textContent = h ? 'Нуух' : 'Харах'; };
+$('#saveKey').onclick = async () => { const k = $('#key').value.trim(); LS.set('key', k); LS.del('liveModels'); toast(k ? 'Түлхүүр хадгалагдлаа' : 'Түлхүүр устгагдлаа'); if (k) testKey(); };
+$('#testKey').onclick = () => { LS.set('key', $('#key').value.trim()); testKey(); };
+$('#clrWords').onclick = () => confirmBtn($('#clrWords'), () => { words = []; sessions = []; saveWords(); LS.set('sessions', sessions); toast('Үгийн сан цэвэрлэгдлээ'); });
+$('#clrAll').onclick = () => confirmBtn($('#clrAll'), () => { try { Object.keys(localStorage).filter(k => k.startsWith('mia.')).forEach(k => localStorage.removeItem(k)); } catch {} location.reload(); });
+function confirmBtn(b, fn) { if (b.dataset.c) { fn(); delete b.dataset.c; return; } const t = b.textContent; b.dataset.c = 1; b.textContent = 'Итгэлтэй байна уу? Дахин дар'; setTimeout(() => { delete b.dataset.c; b.textContent = t; }, 3500); }
+
+function rankLive(n) {
+  let s = 0;
+  const v = n.match(/gemini-(\d+(?:\.\d+)?)/) || n.match(/live-(\d+(?:\.\d+)?)/);
+  if (v) s += parseFloat(v[1]) * 100;
+  if (/native-audio/.test(n)) s += 30;
+  if (/flash/.test(n)) s += 10;
+  if (/thinking|exp|tts|lite/.test(n)) s -= 20;
+  return s;
+}
+async function listModels(key) {
+  const r = await fetch(`${API}/models?pageSize=1000&key=${encodeURIComponent(key)}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error?.message || ('HTTP ' + r.status));
+  const ms = j.models || [];
+  const live = ms.filter(m => (m.supportedGenerationMethods || []).includes('bidiGenerateContent')).map(m => m.name.replace('models/', ''))
+    .filter(n => !/tts|image|embedding/.test(n)).sort((a, b) => rankLive(b) - rankLive(a));
+  const text = ms.filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''))
+    .filter(n => /flash/.test(n) && !/live|audio|tts|image|thinking|exp|preview/.test(n));
+  const pick = text.find(n => n === 'gemini-flash-lite-latest') || text.find(n => /lite/.test(n) && /gemini-(2\.5|3)/.test(n)) || text.find(n => n === 'gemini-flash-latest') || text.find(n => /gemini-(2\.5|3)/.test(n)) || text[0] || 'gemini-2.5-flash-lite';
+  LS.set('liveModels', live); LS.set('textModel', pick);
+  return { live, text: pick };
+}
+async function testKey() {
+  const key = getKey(); if (!key) return;
+  $('#keyMsg').textContent = 'Шалгаж байна…';
+  try {
+    const { live } = await listModels(key);
+    fillModels();
+    $('#keyMsg').textContent = live.length ? `✅ Түлхүүр ажиллаж байна. Ярианы загвар: ${live[0]}` : '⚠️ Түлхүүр ажиллаж байна, гэхдээ ярианы (Live) загвар олдсонгүй.';
+  } catch (e) { $('#keyMsg').textContent = '❌ ' + humanErr(e.message); }
+}
+function humanErr(m = '') {
+  if (/API key not valid|API_KEY_INVALID|invalid api key/i.test(m)) return 'API түлхүүр буруу байна. Дахин хуулж оруулна уу.';
+  if (/quota|RESOURCE_EXHAUSTED|rate/i.test(m)) return 'Үнэгүй хэрэглээний хязгаар түр дууссан. Хэсэг хүлээгээд дахин оролдоно уу.';
+  if (/permission|PERMISSION_DENIED/i.test(m)) return 'Энэ түлхүүрт эрх хүрэхгүй байна.';
+  if (/location|region|not supported/i.test(m)) return 'Энэ бүс нутагт үйлчилгээ нээгдээгүй байна.';
+  if (/Failed to fetch|NetworkError|network/i.test(m)) return 'Интернэт холболтоо шалгана уу.';
+  return 'Алдаа: ' + m;
+}
+
+/* ---------- Gemini text helper (translations, word extraction) ---------- */
+async function gemText(prompt) {
+  const key = getKey(); if (!key) throw new Error('no key');
+  let model = LS.get('textModel', '');
+  if (!model) { try { model = (await listModels(key)).text; } catch { model = 'gemini-2.5-flash-lite'; } }
+  const r = await fetch(`${API}/models/${model}:generateContent?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: .2, responseMimeType: 'application/json' } }) });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error?.message || r.status);
