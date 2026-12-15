@@ -636,7 +636,7 @@ HOW YOU TALK:
 - When they get stuck or say something in Mongolian, give them the natural English way to say it in one short line ("You can say: ..."), then let them continue their story. Do not quiz them.
 - When they could say something more naturally or professionally, occasionally offer one better phrase ("A more natural way is: ...") and move on.
 - Mongolian: ${level <= 1 ? 'use short Mongolian explanations when needed, but keep most of the talk in English.' : 'only when they clearly do not understand; otherwise English only.'}${settings.moreMn ? ' Give a short Mongolian meaning for new words.' : ''}
-- Bring in useful new words naturally inside the conversation (not as a list). Whenever you give a new word or phrase, or correct one, call the function save_word with the English word/phrase and its Mongolian meaning (Cyrillic). Do this silently; never mention the function.
+- Bring in useful new words naturally inside the conversation (not as a list).
 - Be warm and encouraging, but do not over-praise; react like a friend.
 - Never use lists, markdown or emojis. This is spoken conversation.
 - The topic below is only a starting idea. If the learner wants to talk about something else, happily follow them.
@@ -668,7 +668,7 @@ $('#start').onclick = async () => {
   const rv = reviewWords();
   const L = LEVELS.find(l => l.id === level), T = [...L.topics, FREE].find(t => t[0] === topic);
   sysMsg(`${L.name} түвшин · ${T ? T[1] : ''}`);
-  cur = { id: 's' + Date.now(), words: new Set(), transcript: [], ready: false, handle: null, models: await modelCandidates(), mi: 0, tools: true, closed: false, started: Date.now(), prompt: buildPrompt(rv), greeted: false };
+  cur = { id: 's' + Date.now(), words: new Set(), transcript: [], ready: false, handle: null, models: await modelCandidates(), mi: 0, tools: false, closed: false, started: Date.now(), prompt: buildPrompt(rv), greeted: false };
   micOn = true; $('#mic').classList.remove('off'); muteUntilTurn = false;
   connect();
   requestAnimationFrame(animate);
