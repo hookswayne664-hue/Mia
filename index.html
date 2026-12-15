@@ -142,6 +142,7 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
       <div class="card pull" id="reviewCard">
         <p class="lbl">Өмнөх хичээлийн үгс — Mia эхлээд эдгээрийг давтана</p>
         <div class="review" id="reviewList"></div>
+        <p class="note" id="lastMem" hidden style="margin:8px 0 0"></p>
       </div>
       <div>
         <p class="lbl">Хэн сурч байна?</p>
@@ -460,6 +461,7 @@ function renderHome() {
   const rv = reviewWords();
   $('#reviewCard').hidden = !rv.length && !!getKey();
   if (!getKey()) $('#reviewCard').hidden = true;
+  { const m = LS.get(wk('memory'), { log: [] }); const l = (m.log || []).slice(-1)[0]; $('#lastMem').hidden = !l; if (l) $('#lastMem').textContent = 'Сүүлд: ' + l.t + ' · ' + l.topic + ' — багш таныг санаж, тэндээс үргэлжлүүлэхийг санал болгоно.'; }
   $('#reviewList').innerHTML = rv.map(w => `<span class="pill">${esc(w.en)} <i>— ${esc(w.mn)}</i></span>`).join('');
   if (!getKey()) $('#nokey').classList.add('pull');
   fixLevel();
@@ -517,7 +519,7 @@ function fillModels() {
   $('#model').value = live.includes(settings.model) ? settings.model : '';
 }
 $('#pfSave').onclick = () => { const P = prof(); P.name = $('#pfName').value.trim(); P.age = $('#pfAge').value; P.about = $('#pfAbout').value.trim(); LS.set('profiles', profiles); toast('Хадгалагдлаа'); renderSet(); };
-$('#pfDel').onclick = () => confirmBtn($('#pfDel'), () => { const id = pid; profiles = profiles.filter(p => p.id !== id); LS.set('profiles', profiles); LS.del(id + '.words'); LS.del(id + '.sessions'); usePid(profiles[0].id); go('home'); });
+$('#pfDel').onclick = () => confirmBtn($('#pfDel'), () => { const id = pid; profiles = profiles.filter(p => p.id !== id); LS.set('profiles', profiles); LS.del(id + '.words'); LS.del(id + '.sessions'); LS.del(id + '.memory'); usePid(profiles[0].id); go('home'); });
 const saveSettings = () => LS.set('settings', settings);
 $('#model').onchange = e => { settings.model = e.target.value; saveSettings(); };
 $('#half').onchange = e => { settings.half = e.target.checked; saveSettings(); };
@@ -525,7 +527,7 @@ $('#moreMn').onchange = e => { settings.moreMn = e.target.checked; saveSettings(
 $('#showKey').onclick = () => { const k = $('#key'); const h = k.type === 'password'; k.type = h ? 'text' : 'password'; $('#showKey').textContent = h ? 'Нуух' : 'Харах'; };
 $('#saveKey').onclick = async () => { const k = $('#key').value.trim(); LS.set('key', k); LS.del('liveModels'); toast(k ? 'Түлхүүр хадгалагдлаа' : 'Түлхүүр устгагдлаа'); if (k) testKey(); };
 $('#testKey').onclick = () => { LS.set('key', $('#key').value.trim()); testKey(); };
-$('#clrWords').onclick = () => confirmBtn($('#clrWords'), () => { words = []; sessions = []; saveWords(); LS.set(wk('sessions'), sessions); toast('Үгийн сан цэвэрлэгдлээ'); });
+$('#clrWords').onclick = () => confirmBtn($('#clrWords'), () => { words = []; sessions = []; saveWords(); LS.del(wk('memory')); LS.set(wk('sessions'), sessions); toast('Үгийн сан цэвэрлэгдлээ'); });
 $('#clrAll').onclick = () => confirmBtn($('#clrAll'), () => { try { Object.keys(localStorage).filter(k => k.startsWith('mia.')).forEach(k => localStorage.removeItem(k)); } catch {} location.reload(); });
 function confirmBtn(b, fn) { if (b.dataset.c) { fn(); delete b.dataset.c; return; } const t = b.textContent; b.dataset.c = 1; b.textContent = 'Итгэлтэй байна уу? Дахин дар'; setTimeout(() => { delete b.dataset.c; b.textContent = t; }, 3500); }
 
@@ -656,7 +658,14 @@ async function initAudio() {
 }
 const speaking = () => actx && nextT > actx.currentTime + 0.05;
 function onMic({ pcm, rms }) {
-  const send = micOn && !(settings.half && (speaking() || Date.now() < (onMic.tail || 0)));
+  const blocked = settings.half && (speaking() || Date.now() < (onMic.tail || 0));
+  // barge-in: learner talks clearly over the tutor -> tutor stops and listens
+  if (blocked && micOn && speaking()) {
+    onMic.hot = rms > 0.045 ? (onMic.hot || 0) + 1 : 0;
+    (onMic.buf = onMic.buf || []).push(pcm); if (onMic.buf.length > 4) onMic.buf.shift();
+    if (onMic.hot >= 3 && cur?.ready) { stopPlayback(); muteUntilTurn = true; onMic.tail = 0; onMic.hot = 0; for (const b of onMic.buf) cur.send({ realtimeInput: { audio: { data: b64(b), mimeType: 'audio/pcm;rate=16000' } } }); onMic.buf = []; return; }
+  } else { onMic.hot = 0; onMic.buf = []; }
+  const send = micOn && !blocked;
   if (speaking()) onMic.tail = Date.now() + 1200;
   $('#mic').style.setProperty('--lvl', send ? Math.min(1, rms * 8).toFixed(2) : 0);
   if (send && cur?.ready) cur.send({ realtimeInput: { audio: { data: b64(pcm), mimeType: 'audio/pcm;rate=16000' } } });
@@ -690,6 +699,14 @@ function animate() {
 function learnerDesc() {
   const p = prof(), age = { kid: 'a child of about 5-9 years', kid2: 'a child of about 10-14 years', teen: 'a teenager', adult: 'an adult' }[p.age] || 'an adult';
   return `with one learner from Mongolia: ${age}${p.name ? ', named ' + p.name : ''}. Mongolian is their native language.${p.about ? ' About them: ' + p.about + '.' : ''}${p.age !== 'adult' ? ' ADAPT FOR A CHILD: be playful, cheerful and very encouraging; use child-friendly topics (school, games, animals, family, food, cartoons, sports); very short turns; lots of praise; never use work, legal or adult topics.' : ''}`;
+}
+function memoryBlock() {
+  const m = LS.get(wk('memory'), { facts: [], log: [] });
+  if (!(m.facts || []).length && !(m.log || []).length) return '';
+  const ago = d => { const x = Math.round((Date.now() - d) / 86400000); return x <= 0 ? 'today' : x === 1 ? 'yesterday' : x + ' days ago'; };
+  return `YOUR MEMORY OF THIS LEARNER (from earlier sessions with you and the other tutors of this school; use it naturally, never read it out as a list):
+${(m.facts || []).length ? '- What you know about them: ' + m.facts.join('; ') + '\n' : ''}${(m.log || []).slice(-4).map(l => `- ${ago(l.d)} with ${l.t} (${l.topic}): ${l.sum}${l.hard ? ' Difficult: ' + l.hard : ''}${l.next ? ' Next idea: ' + l.next : ''}`).join('\n')}
+`;
 }
 function talkRules() {
   if (tutor().id === 'saraa') return `YOUR GOAL: you are teaching a person who knows almost NO English. You are the classic patient teacher who explains everything in Mongolian and has the learner repeat after you. This section overrides any other instruction about language or session start.
@@ -737,8 +754,11 @@ LEVEL: ${L.en}. TOPIC for today: ${T[2]}.
 
 ${talkRules()}
 ${level === 3 ? '- Use correct terms for Mongolian civil enforcement: debtor (төлбөр төлөгч), creditor (төлбөр авагч), enforcement officer (шийдвэр гүйцэтгэгч), court decision (шүүхийн шийдвэр), writ of execution (гүйцэтгэх хуудас), seizure / attachment of assets (хөрөнгө битүүмжлэх, хураах), travel ban (хилээр гарахыг түр хориглох), auction (дуудлага худалдаа), salary deduction (цалингаас суутгах), deadline (хугацаа). Use realistic short role-plays (for example: you are a debtor, the learner is the officer).\n' : ''}
+${memoryBlock()}
 SESSION START:
-${rv.length ? `- Greet the learner warmly like a friend and ask how they are / how their day was. Later, naturally reuse a few words from the previous session inside the conversation (no quiz): ${rv.map(w => w.en).join(', ')}.` : '- This is the first session. Greet the learner warmly, say your name, ask their name and how their day is going, and start chatting.'}
+${(LS.get(wk('memory'), { log: [] }).log || []).length ? `- You remember this learner. Greet them warmly by name (if known), mention naturally what you did last time (see YOUR MEMORY), and ask what they prefer: continue that, or talk about something new / today's topic. If something was hard for them before, offer to try it in a different, easier way this time. Keep it short and natural, like a friend who remembers.` : (rv.length ? `- Greet the learner warmly like a friend and ask how they are / how their day was.` : `- This is your first time meeting. Greet the learner warmly, say your name, ask their name and how their day is going, and start chatting.`)}
+${rv.length ? `- Naturally reuse a few words from recent lessons inside the conversation (no quiz): ${rv.map(w => w.en).join(', ')}.` : ''}
+- Use what you remember about the learner's life all through the conversation (ask about their family, work, plans you know about), and connect English to the things they care about.
 ${known ? `Words the learner has already studied: ${known}.` : ''}
 Start speaking now.`;
 }
@@ -827,7 +847,7 @@ function handle(s, m) {
       if (p.inlineData?.data && /audio/.test(p.inlineData.mimeType || 'audio')) play(p.inlineData.data);
     }
     if (c.inputTranscription?.text) { addText('me', c.inputTranscription.text); s.transcript.push('Learner: ' + c.inputTranscription.text); }
-    if (c.outputTranscription?.text) { if (!muteUntilTurn) addText('mia', c.outputTranscription.text); s.transcript.push('Mia: ' + c.outputTranscription.text); }
+    if (c.outputTranscription?.text) { if (!muteUntilTurn) addText('mia', c.outputTranscription.text); s.transcript.push(tutor().name + ': ' + c.outputTranscription.text); }
     if (c.turnComplete) { muteUntilTurn = false; bubble.mia = null; bubble.me = null; }
   }
   if (m.toolCall?.functionCalls) {
@@ -868,7 +888,25 @@ async function endSession() {
   if (talked && getKey()) {
     toast('Хичээлийн үгсийг хадгалж байна…', 4000);
     try {
-      const j = await gemText(`Below is a transcript of a short English lesson between tutor Mia and a Mongolian beginner. List the useful English words or short phrases that were taught, practiced, or corrected in this lesson (max 10, skip trivial words like "hello", "yes"). For each give the Mongolian meaning in Cyrillic. Reply JSON: {"words":[{"en":"...","mn":"..."}]}\n\nTRANSCRIPT:\n${s.transcript.join('\n').slice(-12000)}`);
+      const mem = LS.get(wk('memory'), { facts: [], log: [] });
+      const j = await gemText(`Below is a transcript of a voice session between English tutor ${tutor().name} and a learner from Mongolia (level: ${LEVELS.find(l => l.id === level)?.en}, topic: ${([...LEVELS.find(l => l.id === level).topics, FREE].find(t => t[0] === topic) || [, , ''])[2]}).
+Known facts about the learner so far: ${JSON.stringify(mem.facts)}
+Reply ONLY JSON:
+{"words":[{"en":"useful English word or short phrase taught, practised or corrected (max 10, skip trivial words)","mn":"Mongolian meaning in Cyrillic"}],
+ "summary":"2-3 short English sentences: what you talked about and what the learner practised or learned",
+ "hard":"one short English sentence: what was difficult for the learner or mistakes they repeated (empty if nothing)",
+ "next":"one short English sentence: a good idea to continue next time",
+ "facts":["short English facts about the learner's life, family, work, interests, plans, feelings that are worth remembering (new or updated); max 8"]}
+
+TRANSCRIPT:
+${s.transcript.join('\n').slice(-14000)}`);
+      if (j.summary) {
+        mem.log.push({ d: Date.now(), t: tutor().name, topic: ([...LEVELS.find(l => l.id === level).topics, FREE].find(t => t[0] === topic) || [, ''])[1], sum: j.summary, hard: j.hard || '', next: j.next || '' });
+        mem.log = mem.log.slice(-12);
+      }
+      for (const f of j.facts || []) if (f && !mem.facts.includes(f)) mem.facts.push(String(f).slice(0, 160));
+      mem.facts = mem.facts.slice(-40);
+      LS.set(wk('memory'), mem);
       for (const w of j.words || []) { addWord(w.en, w.mn, { sess: s.id }); s.words.add(String(w.en).trim()); }
     } catch (e) { console.warn(e); }
   }
