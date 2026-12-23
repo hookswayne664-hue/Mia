@@ -1,7 +1,8 @@
 /* Mia service worker: fast start, works on weak networks. Never caches Google API calls. */
-const V = 'mia-v2.0.0';
-const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  'mia2d/base.jpg', 'mia2d/eyes.png', 'mia2d/mouth.png'];
+const V = 'mia-v3.2.0';
+const CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'three-mia.js'];
+// 3D and video-tutor files are big and never change within a version: download once, then always from the phone's memory
+const BIG = /(\.glb|three-mia\.js|simli\.js)$/;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V)
     .then(c => Promise.all(CORE.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return c.put(u === './' ? 'index.html' : u, r); }).catch(() => {}))))
@@ -20,6 +21,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
   if (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html')) { e.respondWith(page(e, u)); return; }
+  if (BIG.test(u.pathname)) { e.respondWith(once(e, r, u)); return; }
   e.respondWith(swr(e, r));
 });
 async function page(e, u) {
@@ -33,6 +35,15 @@ async function page(e, u) {
   e.waitUntil(net.catch(() => {}));
   const res = await Promise.race([net.catch(() => null), new Promise(r => setTimeout(() => r(null), 3500))]);
   return res && res.ok ? res : hit;
+}
+async function once(e, r, u) {
+  const c = await caches.open(V);
+  const key = u.origin + u.pathname;
+  const hit = await c.match(key);
+  if (hit) return hit;
+  const res = await fetch(r);
+  if (res.ok && res.status === 200) e.waitUntil(c.put(key, res.clone()));
+  return res;
 }
 async function swr(e, r) {
   const c = await caches.open(V);
