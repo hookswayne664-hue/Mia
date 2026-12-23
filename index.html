@@ -135,6 +135,7 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
 .cmid{flex:1;text-align:center;line-height:1.25}.cmid b{font-size:18px;display:block;font-weight:900}
 #cStatus{font-size:14px;color:#ffffffc7;font-weight:700}
 .cb{width:44px;height:44px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;color:#fff}
+.cvid svg{width:22px;height:22px}.cvid:not(.on){color:#ffffffa0}.cvid.on{background:#ff6b3d}.cvid.on .sl{display:none}
 .cb svg{width:22px;height:22px}
 .ctime{min-width:44px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;color:#ffffffb3}
 .goals{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 6px;scrollbar-width:none;flex:none}
@@ -325,6 +326,11 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
         <div class="keyrow"><input type="password" id="simKey" placeholder="Simli API key" autocomplete="off" spellcheck="false"><button class="btn ghost" id="simShow" type="button">Харах</button></div>
         <div class="row2"><button class="btn pri" id="simSave" type="button">Хадгалах</button><button class="btn" id="simTest" type="button">Шалгах</button></div>
         <p class="note" id="simMsg"></p>
+        <p class="lbl" style="margin:6px 0 0">Видео царайгаар ярих багш</p>
+        <label class="sw"><span>Mia<br><small class="note">Унтраасан үед Mia өөрийн хөөрхөн царайгаар ярина.</small></span><input type="checkbox" id="simOn_mia"></label>
+        <label class="sw"><span>Сараа</span><input type="checkbox" id="simOn_saraa"></label>
+        <label class="sw"><span>James</span><input type="checkbox" id="simOn_james"></label>
+        <p class="note">Хичээлийн үеэр дээд талын камерын товчоор ч сольж болно.</p>
         <details><summary>Түлхүүр, царай хэрхэн авах вэ?</summary>
           <ol class="steps">
             <li><a href="https://app.simli.com" target="_blank" rel="noopener">app.simli.com</a> хаягаар орж бүртгүүлнэ (Google хаягаар болно).</li>
@@ -369,7 +375,7 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
       <details class="card"><summary>Оношилгоо (гацвал энд харна)</summary>
         <div class="stack" style="margin-top:10px"><p class="note" id="diag" style="white-space:pre-line"></p><button class="btn" id="diagCopy" type="button">Хуулах</button></div>
       </details>
-      <p class="note">Багш нар Gemini Live API ашиглана. Таны Google түлхүүрээр ажилладаг. Үнэгүй түлхүүрт өдрийн хязгаар байдаг. Mia 3.2</p>
+      <p class="note">Багш нар Gemini Live API ашиглана. Таны Google түлхүүрээр ажилладаг. Үнэгүй түлхүүрт өдрийн хязгаар байдаг. Mia 3.2.1</p>
     </div>
   </section>
 </div>
@@ -385,6 +391,7 @@ form.txt{display:flex;gap:8px}form.txt input{flex:1;min-height:46px}
   <div class="ctop">
     <button class="cb" id="cTrans" aria-label="Бүх яриа"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v2H4V5Zm0 6h16v2H4v-2Zm0 6h10v2H4v-2Z"/></svg></button>
     <div class="cmid"><b id="cName">Mia</b><span id="cStatus">Холбогдож байна…</span></div>
+    <button class="cb cvid" id="cVid" hidden aria-label="Видео царай асаах, унтраах"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/><path class="sl" d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <span class="ctime" id="cTime">0:00</span>
   </div>
   <div class="goals" id="cGoals"></div>
@@ -667,7 +674,7 @@ function speak(t) {
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 function renderSet() {
   $('#key').value = getKey();
-  renderVoices(); bkInfo(); renderDiag();
+  renderVoices(); bkInfo(); renderDiag(); simSetRender();
   const P = prof(); $('#pfTitle').textContent = pname(P); $('#pfName').value = P.name || ''; $('#pfAge').value = P.age || 'adult'; $('#pfAbout').value = P.about || ''; $('#pfDel').hidden = profiles.length < 2;
   for (const r of $$('input[name=mode]')) r.checked = r.value === settings.mode;
   $('#slow').checked = settings.patience === 'slow'; $('#moreMn').checked = !!settings.moreMn; avNote();
@@ -1094,7 +1101,10 @@ const SIM = {
   st: '', cli: null, t: null, spk: false, vis: false, waitShow: false, lib: null, rs: null, gen: 0, restarts: 0, err: '', retryOK: false, failAt: 0, wait: [],
   wd: 0, lastFrame: 0, t0: 0, sentS: 0, holdUntil: 0, holdT: 0, flushed: true, spkAt: 0, liveAt: 0, toasted: false,
   key() { return String(LS.get('simliKey', '') || '').trim(); },
-  want() { return !!this.key() && typeof RTCPeerConnection === 'function'; },
+  want(t) { return !!this.key() && typeof RTCPeerConnection === 'function' && (!t || this.on(t)); },
+  on(t) { const m = LS.get('simOn', {}) || {}; return t.id in m ? !!m[t.id] : t.id !== 'mia'; },
+  setOn(t, v) { const m = LS.get('simOn', {}) || {}; m[t.id] = !!v; LS.set('simOn', m); },
+  stopNow() { this.gen++; this.stopCli(); this.off(); this.st = ''; this.wake(); if (S) this.backToLocal(); },
   face(t) { const f = String(LS.get('simFace.' + t.id, '') || '').trim(); return /^[0-9a-f-]{36}$/i.test(f) ? f : SIM_FACE[t.id] || SIM_FACE.mia; },
   live() { return this.st === 'live' && !!S && S.tutor === this.t; },
   el() { return { v: $('#ava video.sim'), a: $('#ava audio.sima') }; },
@@ -1180,7 +1190,7 @@ const SIM = {
     if (S) { this.backToLocal(); this.again(S); }
   },
   again(s) {
-    if (!s || s !== S || !this.want()) return;
+    if (!s || s !== S || !this.want(s.tutor)) return;
     const now = performance.now();
     if (this.st === 'ended') { if (now - this.liveAt < 30000 && ++this.restarts > 3) return; this.begin(s.tutor); }
     else if (this.st === 'fail' && this.retryOK && now - this.failAt > 20000 && this.restarts < 3) { this.restarts++; this.begin(s.tutor); }
@@ -1247,6 +1257,14 @@ const SIM = {
   }
 };
 addEventListener('pagehide', () => { if (SIM.cli) SIM.end(); });
+function simBtn() { const b = $('#cVid'); b.hidden = !SIM.key() || !S; if (S) b.classList.toggle('on', SIM.on(S.tutor)); }
+$('#cVid').onclick = e => {
+  e.stopPropagation(); if (!S || !SIM.key()) return;
+  const t = S.tutor, on = !SIM.on(t); SIM.setOn(t, on); simBtn(); simSetRender();
+  if (on) { SIM.restarts = 0; SIM.toasted = false; SIM.unlock(); SIM.begin(t); toast('Видео царай асаж байна…'); }
+  else { SIM.stopNow(); toast(t.name + ' өөрийн царайгаар ярина'); }
+};
+function simSetRender() { for (const id of ['mia', 'saraa', 'james']) $('#simOn_' + id).checked = SIM.on({ id }); }
 (() => { // settings card
   const k = $('#simKey'), msg = $('#simMsg'), ids = ['mia', 'saraa', 'james'];
   const info = () => { msg.textContent = SIM.key() ? 'Түлхүүр хадгалагдсан. Хичээл эхлэхэд багш видео царайтай болно.' : 'Түлхүүр зөвхөн энэ утасны хөтөч дотор хадгалагдана, нөөцөд орохгүй.'; };
@@ -1261,7 +1279,8 @@ addEventListener('pagehide', () => { if (SIM.cli) SIM.end(); });
     else if (v) SIM.test();
   };
   $('#simTest').onclick = () => SIM.test();
-  info();
+  for (const id of ids) $('#simOn_' + id).onchange = e => SIM.setOn({ id }, e.target.checked);
+  info(); simSetRender();
 })();
 const DIAG = Object.assign({ model: '', lat: [], under: 0, pre: .3, rate: 0, err: '', sessions: 0 }, LS.get('diag', {}));
 function av3Stat() { if (!AV3 || !AV3.ready) return ''; const t = AV3.stats(); return ` · ${t.fpsMed} fps · ${t.msAvg} мс/кадр · dpr ${t.dpr}`; }
@@ -1403,7 +1422,7 @@ async function startCall() {
   if (S || $('#start').dataset.busy) return;
   if (!getKey()) { toast('Эхлээд API түлхүүрээ оруулна уу'); go('set'); return; }
   $('#start').dataset.busy = 1; setTimeout(() => delete $('#start').dataset.busy, 2500);
-  if (SIM.want()) SIM.unlock();
+  if (SIM.want(tutor())) SIM.unlock();
   fixLevel();
   const t = tutor(), L = lvlObj(level), T = topicObj(L, topic), rv = reviewWords();
   S = { id: 's' + Date.now(), tutor: t, level, topic, L, T, st: '', ready: false, handle: null, models: [], mi: 0, closed: false, retries: 0,
@@ -1413,7 +1432,7 @@ async function startCall() {
   $('#call').hidden = false; document.body.style.overflow = 'hidden';
   $('#call').dataset.mode = settings.mode;
   $('#cName').textContent = t.name;
-  SIM.restarts = 0; SIM.toasted = false; if (SIM.want()) SIM.begin(t);
+  SIM.restarts = 0; SIM.toasted = false; if (SIM.want(t)) SIM.begin(t); simBtn();
   setFace(t);
   $('#capMia').innerHTML = ''; $('#capMe').textContent = ''; $('#capMn').hidden = true; sysCap(T[0] === 'any' ? 'Чөлөөт яриа' : L.name + ' · ' + T[1]);
   $('#cGoals').innerHTML = ''; $('#cTxtf').hidden = true;
